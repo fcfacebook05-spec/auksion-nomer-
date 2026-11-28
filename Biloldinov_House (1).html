@@ -1,0 +1,4121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biloldinov House — O‘zbekiston bo‘ylab ijara kvartiralari</title>
+<style>
+    /* ==========================================================================
+       BILOLDINOV HOUSE — ZAMONAVIY KO‘CHMAS MULK DIZAYN TIZIMI (CSS3)
+       Palitra: Oq (#FFFFFF), Osmon ko‘k (#14b8a6 / #0f766e), To‘q ko‘k (#0F172A / #1E3A8A)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --navy-900: #102a27;
+      --navy-800: #172b29;
+      --navy-700: #24413b;
+      --blue-600: #0f766e;
+      --blue-500: #14b8a6;
+      --blue-400: #fbbf24;
+      --blue-50: #ecfdf5;
+      --blue-100: #d1fae5;
+      --text-primary: #172b29;
+      --text-secondary: #52635c;
+      --text-muted: #738078;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #b45309;
+      --danger-bg: #fffbeb;
+      --warning: #b7791f;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 42px rgba(16, 42, 39, 0.14);
+      --shadow-blue: 0 10px 24px rgba(15, 118, 110, 0.25);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --container-max: 1320px;
+      --nav-height: 76px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    /* ==========================================================================
+       STICKY NAVBAR & MOBIL MENYU
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .navbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--blue-600) 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.28);
+      transition: var(--transition);
+    }
+
+    .brand-logo:hover .brand-mark {
+      transform: translateY(-1px) scale(1.03);
+    }
+
+    .brand-logo span em {
+      font-style: normal;
+      color: var(--blue-600);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .btn-favorites {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.58rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-800);
+      transition: var(--transition);
+    }
+
+    .btn-favorites:hover,
+    .btn-favorites.active {
+      border-color: #fde68a;
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .fav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-blue);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(15, 118, 110, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      color: var(--blue-600);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-100);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--navy-800);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue-600);
+      color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--navy-900);
+      transition: var(--transition);
+    }
+
+    .hamburger-btn:hover {
+      background: var(--blue-50);
+      border-color: var(--blue-200);
+    }
+
+    @media (min-width: 1120px) {
+      .nav-links,
+      .nav-actions {
+        display: flex;
+      }
+
+      .hamburger-btn {
+        display: none;
+      }
+    }
+
+    /* Mobil menyu tortmasi (Drawer) */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(16, 42, 39, 0.55);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(86vw, 360px);
+      z-index: 1150;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--navy-800);
+      transition: var(--transition);
+    }
+
+    .mobile-nav-link:hover {
+      background: var(--blue-50);
+      color: var(--blue-600);
+    }
+
+    .mobile-drawer-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ==========================================================================
+       HERO SECTION & QIDIRUV PANELI
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      padding: 3.5rem 0 4.5rem;
+      background: radial-gradient(circle at 82% 20%, rgba(251,191,36,.22), transparent 28%), radial-gradient(circle at 12% 85%, rgba(20,184,166,.24), transparent 32%), linear-gradient(120deg, #102a27 0%, #0f172a 58%, #0f766e 100%);
+      color: #ffffff;
+    }
+
+    @media (min-width: 992px) {
+      .hero-section {
+        min-height: 610px;
+        padding: 4.5rem 0 5.5rem;
+      }
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #d1fae5;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.6vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: var(--blue-400);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: #e2e8f0;
+      max-width: 620px;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .hero-stats strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Qidiruv paneli kartasi */
+    .hero-search-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--text-primary);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    @media (min-width: 768px) {
+      .hero-search-card {
+        padding: 1.65rem;
+      }
+    }
+
+    .hero-search-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-search-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-search-grid {
+        grid-template-columns: repeat(6, 1fr);
+        align-items: end;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--navy-700);
+    }
+
+    .form-control,
+    .form-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-surface);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--navy-900);
+      transition: var(--transition);
+    }
+
+    textarea.form-control {
+      height: auto;
+      min-height: 98px;
+      padding: 0.75rem 0.9rem;
+      resize: vertical;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .hero-search-btn {
+      height: 46px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--blue-600) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-blue);
+      transition: var(--transition);
+    }
+
+    .hero-search-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.35);
+    }
+
+    /* ==========================================================================
+       BO‘LIM SARLAVHALARI & TEZKOR TOIFALAR
+       ========================================================================== */
+    .section-block {
+      padding: 3.75rem 0;
+    }
+
+    .section-block.bg-white {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-header.row-md {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-600);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 660px;
+    }
+
+    /* Kvartira turlari tezkor chip-tugmalari */
+    .type-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .type-pill {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--navy-700);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .type-pill:hover {
+      border-color: var(--blue-500);
+      color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .type-pill.active {
+      background: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Kengaytirilgan filtr va saralash paneli */
+    .filter-toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .filter-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .filter-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .results-summary {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .results-summary span {
+      color: var(--blue-600);
+      font-weight: 800;
+    }
+
+    .sort-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sort-controls .form-select {
+      height: 40px;
+      min-width: 195px;
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       KVARTIRA KARTOCHKALARI GRIDI (30+ KVARTIRA)
+       ========================================================================== */
+    .properties-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .properties-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .properties-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .property-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-200);
+    }
+
+    .property-media {
+      position: relative;
+      height: 225px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .property-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .property-card:hover .property-media img {
+      transform: scale(1.05);
+    }
+
+    .property-badges-top {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      right: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .badge-pill {
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-rental {
+      background: rgba(16, 42, 39, 0.84);
+      color: #ffffff;
+    }
+
+    .badge-new {
+      background: rgba(15, 118, 110, 0.92);
+      color: #ffffff;
+    }
+
+    .badge-type {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy-900);
+    }
+
+    .fav-toggle-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .fav-toggle-btn:hover {
+      transform: scale(1.08);
+      color: var(--danger);
+    }
+
+    .fav-toggle-btn.active {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .property-body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .property-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .property-price {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--blue-600);
+    }
+
+    .property-price span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .property-views {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .property-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .property-location {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+
+    .property-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      padding: 0.7rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .spec-box strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .spec-box span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .property-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .property-actions .btn-primary {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* Bo‘sh qidiruv holati */
+    .empty-state-box {
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-medium);
+      border-radius: var(--radius-xl);
+      padding: 3.25rem 1.5rem;
+      text-align: center;
+      max-width: 560px;
+      margin: 1rem auto;
+    }
+
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .empty-state-box h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state-box p {
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+    }
+
+    /* ==========================================================================
+       SEVIMLILAR BO‘LIMI (ALOHIDA KO‘RINISH / SECTIYA)
+       ========================================================================== */
+    .favorites-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: linear-gradient(135deg, var(--navy-900) 0%, #1f4b40 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .favorites-banner h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .favorites-banner p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       BIZ HAQIMIZDA BO‘LIMI
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .about-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .about-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .about-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue-300);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--blue-50);
+      color: var(--blue-600);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.6rem;
+    }
+
+    .about-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       MIJOZLAR FIKRI (TESTIMONIALS)
+       ========================================================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 768px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .testimonial-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-200);
+    }
+
+    .testimonial-top {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .testimonial-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-500);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      color: var(--navy-900);
+      font-size: 0.98rem;
+    }
+
+    .testimonial-city {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-rating {
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-text {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       ALOQA BO‘LIMI & XABAR FORMASI
+       ========================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 992px) {
+      .contact-layout {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-item-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--blue-50);
+      color: var(--blue-600);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-item a,
+    .contact-item span {
+      font-weight: 600;
+      color: var(--navy-900);
+      font-size: 0.95rem;
+    }
+
+    .contact-item a:hover {
+      color: var(--blue-600);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background: var(--navy-900);
+      color: #cbd5e1;
+      padding-top: 3.75rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      }
+    }
+
+    .footer-logo {
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-logo span em {
+      color: var(--blue-400);
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #94a3b8;
+      margin-bottom: 1.15rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .social-pill {
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .social-pill:hover {
+      background: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .footer-col h4 {
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue-400);
+    }
+
+    .footer-bottom {
+      padding: 1.35rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       MODALLAR (BATAFSIL KO‘RISH & E'LON JOYLASHTIRISH) & TOAST XABARNOMA
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(16, 42, 39, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 1.5rem;
+      animation: modalFadeIn 0.22s ease;
+    }
+
+    @media (min-width: 768px) {
+      .modal-dialog {
+        padding: 2rem;
+      }
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--navy-900);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Galereya uslublari */
+    .gallery-main {
+      position: relative;
+      height: 290px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-subtle);
+      margin-bottom: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-main {
+        height: 390px;
+      }
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .gallery-thumb {
+      width: 84px;
+      height: 60px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.72;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      opacity: 1;
+      border-color: var(--blue-600);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .detail-meta-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .detail-meta-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+    }
+
+    .detail-meta-box span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .detail-meta-box strong {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .amenities-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .amenity-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border-light);
+    }
+
+    .amenity-chip.available {
+      background: var(--success-bg);
+      border-color: #a7f3d0;
+      color: var(--success);
+    }
+
+    .amenity-chip.unavailable {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .owner-contact-box {
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 640px) {
+      .owner-contact-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .owner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* E'lon joylashtirish forma grid */
+    .post-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .post-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.25rem;
+    }
+
+    .checkbox-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--navy-800);
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue-600);
+    }
+
+    .image-preview-box {
+      margin-top: 0.5rem;
+      width: 100%;
+      max-height: 190px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      display: none;
+    }
+
+    .image-preview-box.has-img {
+      display: block;
+    }
+
+    .image-preview-box img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    /* Toast bildirishnoma */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-width: calc(100vw - 2.5rem);
+    }
+
+    .toast-msg {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--blue-400);
+      font-size: 0.9rem;
+      font-weight: 600;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       1. STICKY NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="topNavbar">
+    <div class="container navbar-inner">
+      <a href="#bosh-sahifa" class="brand-logo" aria-label="BILOLDINOV HOUSE bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+          </svg>
+        </span>
+        <span>BILOLDINOV <em>HOUSE</em></span>
+      </a>
+
+      <nav aria-label="Asosiy menyu">
+        <ul class="nav-links">
+          <li><a href="#bosh-sahifa" class="nav-link active" data-nav="home">Bosh sahifa</a></li>
+          <li><a href="#kvartiralar" class="nav-link" data-nav="catalog">Kvartiralar</a></li>
+          <li><a href="#yangi-elonlar" class="nav-link" data-nav="new">Yangi e'lonlar</a></li>
+          <li><a href="#biz-haqimizda" class="nav-link" data-nav="about">Biz haqimizda</a></li>
+          <li><a href="#aloqa" class="nav-link" data-nav="contact">Aloqa</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-favorites" id="navFavoritesBtn" aria-label="Sevimli kvartiralar">
+          <span>&#10084;&#65039; Sevimlilar</span>
+          <span class="fav-badge" id="navFavCount">0</span>
+        </button>
+        <button type="button" class="btn-primary" id="openPostModalBtn">
+          + E'lon joylashtirish
+        </button>
+      </div>
+
+      <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Menyuni ochish" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobil menyu tortmasi -->
+  <div class="mobile-drawer-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobil menyu">
+    <div>
+      <div class="mobile-drawer-header">
+        <a href="#bosh-sahifa" class="brand-logo mobile-nav-trigger">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+          </span>
+          <span>BILOLDINOV <em>HOUSE</em></span>
+        </a>
+        <button type="button" class="modal-close-btn" id="closeDrawerBtn" aria-label="Menyuni yopish">&times;</button>
+      </div>
+
+      <ul class="mobile-nav-list">
+        <li><a href="#bosh-sahifa" class="mobile-nav-link mobile-nav-trigger">Bosh sahifa <span>&rsaquo;</span></a></li>
+        <li><a href="#kvartiralar" class="mobile-nav-link mobile-nav-trigger">Kvartiralar <span>&rsaquo;</span></a></li>
+        <li><a href="#yangi-elonlar" class="mobile-nav-link mobile-nav-trigger" id="mobileNewListingsLink">Yangi e'lonlar <span>&rsaquo;</span></a></li>
+        <li><a href="#sevimlilar-bolimi" class="mobile-nav-link mobile-nav-trigger" id="mobileFavLink">
+          <span>&#10084;&#65039; Sevimlilar</span>
+          <span class="fav-badge" id="mobileFavCount">0</span>
+        </a></li>
+        <li><a href="#biz-haqimizda" class="mobile-nav-link mobile-nav-trigger">Biz haqimizda <span>&rsaquo;</span></a></li>
+        <li><a href="#aloqa" class="mobile-nav-link mobile-nav-trigger">Aloqa <span>&rsaquo;</span></a></li>
+      </ul>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <button type="button" class="btn-primary" id="mobilePostBtn" style="width:100%;">+ E'lon joylashtirish</button>
+      <a href="tel:+998950611012" class="btn-outline" style="width:100%;">Qo‘ng‘iroq qilish: +998 95 061 10 12</a>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       2. HERO SECTION & QIDIRUV PANELI
+       ======================================================================== -->
+  <section class="hero-section" id="bosh-sahifa">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">O‘zbekiston bo‘ylab ishonchli ijara platformasi</div>
+        <h1 class="hero-title">O‘zingiz uchun <span>eng yaxshi uyni</span> toping!</h1>
+        <p class="hero-subtitle">Orzuingizdagi kvartirani biz bilan tez va oson toping.</p>
+        <div class="hero-stats">
+          <div><strong id="heroTotalCount">30+</strong> faol kvartira</div>
+          <div><strong>6 ta</strong> yirik shahar</div>
+          <div><strong>Kunlik va oylik</strong> qulay ijara</div>
+        </div>
+      </div>
+
+      <form class="hero-search-card" id="heroSearchForm" aria-label="Kvartira qidirish paneli">
+        <div class="hero-search-grid">
+          <div class="form-group">
+            <label for="heroCity" class="form-label">Shahar tanlash</label>
+            <select id="heroCity" class="form-select">
+              <option value="">Barcha shaharlar</option>
+              <option value="Toshkent">Toshkent</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Farg‘ona">Farg‘ona</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="heroDistrict" class="form-label">Tuman tanlash</label>
+            <select id="heroDistrict" class="form-select">
+              <option value="">Barcha tumanlar</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="heroType" class="form-label">Kvartira turi</label>
+            <select id="heroType" class="form-select">
+              <option value="">Barcha turlar</option>
+              <option value="1 xonali kvartiralar">1 xonali kvartiralar</option>
+              <option value="2 xonali kvartiralar">2 xonali kvartiralar</option>
+              <option value="3 xonali kvartiralar">3 xonali kvartiralar</option>
+              <option value="4 xonali kvartiralar">4 xonali kvartiralar</option>
+              <option value="Lyuks kvartiralar">Lyuks kvartiralar</option>
+              <option value="Oilaviy kvartiralar">Oilaviy kvartiralar</option>
+              <option value="Talabalar uchun kvartiralar">Talabalar uchun kvartiralar</option>
+              <option value="Kunlik kvartiralar">Kunlik kvartiralar</option>
+              <option value="Uzoq muddatli kvartiralar">Uzoq muddatli kvartiralar</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="heroPriceRange" class="form-label">Narx oralig‘i</label>
+            <select id="heroPriceRange" class="form-select">
+              <option value="">Istalgan narx</option>
+              <option value="0-500000">500 000 so‘mgacha (kunlik)</option>
+              <option value="500001-2500000">500 000 – 2 500 000 so‘m</option>
+              <option value="2500001-5000000">2 500 000 – 5 000 000 so‘m</option>
+              <option value="5000001-9000000">5 000 000 – 9 000 000 so‘m</option>
+              <option value="9000001-999999999">9 000 000 so‘mdan yuqori</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="heroRooms" class="form-label">Xonalar soni</label>
+            <select id="heroRooms" class="form-select">
+              <option value="">Barchasi</option>
+              <option value="1">1 xona</option>
+              <option value="2">2 xona</option>
+              <option value="3">3 xona</option>
+              <option value="4">4+ xona</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <button type="submit" class="hero-search-btn" id="heroSearchBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <span>Qidirish</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. KVARTIRALAR KATALOGI, FILTRLASH VA SARALASH
+       ======================================================================== -->
+  <section class="section-block" id="kvartiralar">
+    <div class="container">
+      <div class="section-header row-md">
+        <div>
+          <span class="section-kicker" id="yangi-elonlar">Kvartiralar katalogi</span>
+          <h2 class="section-title">Ijara kvartiralar ro‘yxati</h2>
+          <p class="section-subtitle">Shahar, tuman, narx, xonalar soni va ijara turiga ko‘ra mos kvartirani real vaqtda tanlang.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <button type="button" class="btn-outline" id="toggleNewOnlyBtn">Yangi e'lonlar</button>
+          <button type="button" class="btn-outline" id="resetFiltersBtn">Filtrlarni tozalash</button>
+        </div>
+      </div>
+
+      <!-- Kvartira turlari bo‘yicha tezkor tugmalar -->
+      <div class="type-pills-wrap" id="typePillsContainer" role="group" aria-label="Kvartira turlari">
+        <button type="button" class="type-pill active" data-type="">Barcha turlar</button>
+        <button type="button" class="type-pill" data-type="1 xonali kvartiralar">1 xonali kvartiralar</button>
+        <button type="button" class="type-pill" data-type="2 xonali kvartiralar">2 xonali kvartiralar</button>
+        <button type="button" class="type-pill" data-type="3 xonali kvartiralar">3 xonali kvartiralar</button>
+        <button type="button" class="type-pill" data-type="4 xonali kvartiralar">4 xonali kvartiralar</button>
+        <button type="button" class="type-pill" data-type="Lyuks kvartiralar">Lyuks kvartiralar</button>
+        <button type="button" class="type-pill" data-type="Oilaviy kvartiralar">Oilaviy kvartiralar</button>
+        <button type="button" class="type-pill" data-type="Talabalar uchun kvartiralar">Talabalar uchun kvartiralar</button>
+        <button type="button" class="type-pill" data-type="Kunlik kvartiralar">Kunlik kvartiralar</button>
+        <button type="button" class="type-pill" data-type="Uzoq muddatli kvartiralar">Uzoq muddatli kvartiralar</button>
+      </div>
+
+      <!-- Kengaytirilgan filtr paneli -->
+      <div class="filter-toolbar">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label for="filterCity" class="form-label">Shahar</label>
+            <select id="filterCity" class="form-select">
+              <option value="">Barcha shaharlar</option>
+              <option value="Toshkent">Toshkent</option>
+              <option value="Samarqand">Samarqand</option>
+              <option value="Buxoro">Buxoro</option>
+              <option value="Namangan">Namangan</option>
+              <option value="Andijon">Andijon</option>
+              <option value="Farg‘ona">Farg‘ona</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterDistrict" class="form-label">Tuman</label>
+            <select id="filterDistrict" class="form-select">
+              <option value="">Barcha tumanlar</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterMinPrice" class="form-label">Min narx (so‘m)</label>
+            <input type="number" id="filterMinPrice" class="form-control" placeholder="Masalan: 1000000" min="0" step="50000" />
+          </div>
+
+          <div class="form-group">
+            <label for="filterMaxPrice" class="form-label">Maks narx (so‘m)</label>
+            <input type="number" id="filterMaxPrice" class="form-control" placeholder="Masalan: 10000000" min="0" step="50000" />
+          </div>
+
+          <div class="form-group">
+            <label for="filterRooms" class="form-label">Xonalar soni</label>
+            <select id="filterRooms" class="form-select">
+              <option value="">Barchasi</option>
+              <option value="1">1 xonali</option>
+              <option value="2">2 xonali</option>
+              <option value="3">3 xonali</option>
+              <option value="4">4+ xonali</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterRentalType" class="form-label">Ijara turi</label>
+            <select id="filterRentalType" class="form-select">
+              <option value="">Kunlik va Oylik</option>
+              <option value="Kunlik">Kunlik ijara</option>
+              <option value="Oylik">Oylik ijara</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bottom-bar">
+          <div class="results-summary">
+            Topilgan kvartiralar: <span id="resultsCount">0</span> ta
+          </div>
+
+          <div class="sort-controls">
+            <label for="sortSelect" class="form-label" style="margin:0;">Saralash:</label>
+            <select id="sortSelect" class="form-select">
+              <option value="newest">Eng yangi</option>
+              <option value="cheapest">Eng arzon</option>
+              <option value="expensive">Eng qimmat</option>
+              <option value="popular">Eng ko‘p ko‘rilgan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kvartiralar kartochkalari -->
+      <div class="properties-grid" id="propertiesGrid"></div>
+
+      <!-- Bo‘sh qidiruv xabari -->
+      <div class="empty-state-box hidden" id="emptySearchBox">
+        <div class="empty-state-icon">?</div>
+        <h3>Sizning qidiruvingiz bo‘yicha kvartiralar topilmadi</h3>
+        <p>Boshqa shahar, tuman yoki narx oralig‘ini tanlab ko‘ring yoki barcha filtrlarni qayta tiklang.</p>
+        <button type="button" class="btn-primary" id="emptyResetBtn">Barcha kvartiralarni ko‘rsatish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. SEVIMLILAR BO‘LIMI (LOCALSTORAGE ASOSIDA)
+       ======================================================================== -->
+  <section class="section-block bg-white" id="sevimlilar-bolimi">
+    <div class="container">
+      <div class="favorites-banner">
+        <div>
+          <span class="section-kicker" style="color:var(--blue-400);">Saqlangan tanlovlar</span>
+          <h3>&#10084;&#65039; Sevimli kvartiralarim</h3>
+          <p>Siz yurakcha belgisi orqali saqlagan kvartiralar ushbu bo‘limda va brauzer xotirasida (localStorage) saqlanadi.</p>
+        </div>
+        <button type="button" class="btn-secondary" id="clearFavoritesBtn">Barcha sevimlilarni tozalash</button>
+      </div>
+
+      <div class="properties-grid" id="favoritesGrid"></div>
+
+      <div class="empty-state-box hidden" id="emptyFavoritesBox">
+        <div class="empty-state-icon">&#10084;</div>
+        <h3>Sevimlilar ro‘yxati hozircha bo‘sh</h3>
+        <p>Yoqtirgan kvartira kartochkasidagi &#10084;&#65039; tugmasini bosing — u shu yerda paydo bo‘ladi.</p>
+        <a href="#kvartiralar" class="btn-primary">Kvartiralarni ko‘rish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. BIZ HAQIMIZDA BO‘LIMI
+       ======================================================================== -->
+  <section class="section-block" id="biz-haqimizda">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Platforma haqida</span>
+        <h2 class="section-title">Biz haqimizda — BILOLDINOV HOUSE</h2>
+        <p class="section-subtitle">Ijara bozorini shaffof, tezkor va barcha foydalanuvchilar uchun qulay qilishga xizmat qilamiz.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <div class="about-icon">01</div>
+          <h3>Bizning maqsadimiz</h3>
+          <p>O‘zbekiston bo‘ylab uy izlovchilar va mulk egalarini vositachilarsiz, ortiqcha ovoragarchiliksiz va ishonchli tarzda bog‘lash — har bir oila va talaba uchun munosib uy topishga yordam berish.</p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-icon">02</div>
+          <h3>Xizmatlarimiz</h3>
+          <p>Kunlik va uzoq muddatli kvartira ijarasi, shahar va tuman bo‘yicha aqlli qidiruv, real vaqtda filtrlash, e'lonlarni bir necha daqiqada joylashtirish hamda uy egalari bilan to‘g‘ridan-to‘g‘ri bog‘lanish imkoniyati.</p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-icon">03</div>
+          <h3>Nima uchun bizni tanlash kerak?</h3>
+          <p>30 dan ortiq dolzarb va turli toifadagi kvartiralar bazasi, aniq narxlar (so‘mda), batafsil fotosuratlar galereyasi, xolis saralash va barcha qurilmalarga mos mukammal interfeys.</p>
+        </article>
+
+        <article class="about-card">
+          <div class="about-icon">04</div>
+          <h3>Mijozlar uchun qulayliklar</h3>
+          <p>Sevimli kvartiralarni saqlash (localStorage), telefon va Telegram orqali bir tugmada bog‘lanish, yangi e'lonlarni tez qo‘shish va 24/7 qo‘llab-quvvatlash xizmati.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. MIJOZLAR FIKRI (TESTIMONIALS)
+       ======================================================================== -->
+  <section class="section-block bg-white" id="mijozlar-fikri">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Foydalanuvchilar tajribasi</span>
+        <h2 class="section-title">Mijozlar fikri</h2>
+        <p class="section-subtitle">Platformamiz orqali o‘ziga mos kvartira topgan va e'lon joylashtirgan yurtdoshlarimiz fikrlari.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div>
+            <div class="testimonial-top">
+              <img
+                src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%230f766e%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2243%22%20r%3D%2223%22%20fill%3D%22%23f8d7b5%22%2F%3E%3Cpath%20d%3D%22M18%20118c3-29%2018-43%2042-43s39%2014%2042%2043%22%20fill%3D%22%23fbbf24%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22111%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%221%22%20fill%3D%22%23fff%22%3E.%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Javohir Karimov"
+                class="testimonial-avatar"
+              />
+              <div>
+                <div class="testimonial-name">Javohir Karimov</div>
+                <div class="testimonial-city">Toshkent sh., Yunusobod tumani</div>
+              </div>
+            </div>
+            <div class="testimonial-rating" style="margin-top:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733; (5.0)</div>
+            <p class="testimonial-text" style="margin-top:0.5rem;">
+              "Yangi ishga o‘tganimda Yunusoboddan 2 xonali kvartirani atigi bir kunda topdim. Filtrlar juda qulay ishlaydi, narxlar aniq va uy egasi bilan Telegram orqali tez gaplashdim."
+            </p>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div>
+            <div class="testimonial-top">
+              <img
+                src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23164e63%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2243%22%20r%3D%2223%22%20fill%3D%22%23f8d7b5%22%2F%3E%3Cpath%20d%3D%22M18%20118c3-29%2018-43%2042-43s39%2014%2042%2043%22%20fill%3D%22%23fbbf24%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22111%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%221%22%20fill%3D%22%23fff%22%3E.%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Madina Rasulova"
+                class="testimonial-avatar"
+              />
+              <div>
+                <div class="testimonial-name">Madina Rasulova</div>
+                <div class="testimonial-city">Samarqand shahri</div>
+              </div>
+            </div>
+            <div class="testimonial-rating" style="margin-top:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9733; (5.0)</div>
+            <p class="testimonial-text" style="margin-top:0.5rem;">
+              "Oilamiz bilan dam olish uchun Samarqand markazidan shinam kvartira ijaraga oldik. Rasmlar va tavsiflar haqiqiy holatga to‘liq mos keldi. BILOLDINOV HOUSE jamoasiga rahmat!"
+            </p>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div>
+            <div class="testimonial-top">
+              <img
+                src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2260%22%20fill%3D%22%23365314%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2243%22%20r%3D%2223%22%20fill%3D%22%23f8d7b5%22%2F%3E%3Cpath%20d%3D%22M18%20118c3-29%2018-43%2042-43s39%2014%2042%2043%22%20fill%3D%22%23fbbf24%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22111%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-size%3D%221%22%20fill%3D%22%23fff%22%3E.%3C%2Ftext%3E%3C%2Fsvg%3E"
+                alt="Sardorbek Tursunov"
+                class="testimonial-avatar"
+              />
+              <div>
+                <div class="testimonial-name">Sardorbek Tursunov</div>
+                <div class="testimonial-city">Farg‘ona shahri</div>
+              </div>
+            </div>
+            <div class="testimonial-rating" style="margin-top:0.85rem;">&#9733;&#9733;&#9733;&#9733;&#9734; (4.9)</div>
+            <p class="testimonial-text" style="margin-top:0.5rem;">
+              "O‘z kvartiramni ijaraga berish uchun e'lon joylashtirdim. Jarayon juda sodda va tez ekan. Telefon dizaynda ham sahifa umuman qotmaydi va chiroyli ko‘rinadi."
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. ALOQA BO‘LIMI
+       ======================================================================== -->
+  <section class="section-block" id="aloqa">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Biz bilan bog‘laning</span>
+        <h2 class="section-title">Aloqa</h2>
+        <p class="section-subtitle">Savollaringiz yoki takliflaringiz bormi? Bizga qo‘ng‘iroq qiling, Telegramda yozing yoki xabar yuboring.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info-card">
+          <h3 style="font-size:1.25rem; font-weight:800; color:var(--navy-900);">Bog‘lanish ma'lumotlari</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem; margin-top:0.35rem;">
+            Ish vaqti: Dushanba – Shanba, 09:00 dan 21:00 gacha.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-item-badge">TEL</div>
+              <div>
+                <strong>Telefon raqami</strong>
+                <a href="tel:+998950611012">+998 95 061 10 12</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-badge">TG</div>
+              <div>
+                <strong>Telegram</strong>
+                <a href="https://t.me/Biloldinov43" target="_blank" rel="noopener noreferrer">@Biloldinov43</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-badge">IG</div>
+              <div>
+                <strong>Instagram</strong>
+                <a href="https://instagram.com/biloldinov.43" target="_blank" rel="noopener noreferrer">@biloldinov.43</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-badge">@</div>
+              <div>
+                <strong>Elektron pochta</strong>
+                <a href="#aloqa">Email manzili hozircha kiritilmagan</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-badge">LOC</div>
+              <div>
+                <strong>Manzil</strong>
+                <span>Manzil ma’lumotlari kiritilmagan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="font-size:1.25rem; font-weight:800; color:var(--navy-900); margin-bottom:0.35rem;">Xabar yuborish formasi</h3>
+          <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:1.15rem;">
+            Formani to‘ldiring — mutaxassisimiz siz bilan qisqa fursatda bog‘lanadi.
+          </p>
+
+          <form id="contactForm" class="post-form-grid">
+            <div class="form-group">
+              <label for="contactName" class="form-label">Ismingiz *</label>
+              <input type="text" id="contactName" class="form-control" placeholder="Masalan: Azizbek Normatov" required />
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone" class="form-label">Telefon yoki email *</label>
+              <input type="text" id="contactPhone" class="form-control" placeholder="+998 90 123 45 67" required />
+            </div>
+
+            <div class="form-group full-span">
+              <label for="contactTopic" class="form-label">Mavzu</label>
+              <select id="contactTopic" class="form-select">
+                <option value="Kvartira tanlashda yordam">Kvartira tanlashda yordam</option>
+                <option value="E'lon joylashtirish masalasi">E'lon joylashtirish masalasi</option>
+                <option value="Hamkorlik taklifi">Hamkorlik taklifi</option>
+                <option value="Boshqa savol">Boshqa savol</option>
+              </select>
+            </div>
+
+            <div class="form-group full-span">
+              <label for="contactMessage" class="form-label">Xabaringiz *</label>
+              <textarea id="contactMessage" class="form-control" placeholder="Xabaringizni shu yerga yozing..." required></textarea>
+            </div>
+
+            <div class="form-group full-span">
+              <button type="submit" class="btn-primary" style="width:100%; height:48px;">Xabarni yuborish</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#bosh-sahifa" class="brand-logo footer-logo">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+              </svg>
+            </span>
+            <span>BILOLDINOV <em>HOUSE</em></span>
+          </a>
+          <p class="footer-desc">
+            BILOLDINOV HOUSE — O‘zbekiston bo‘ylab kunlik va uzoq muddatli kvartiralarni tez, xavfsiz va qulay ijaraga olish hamda joylashtirish platformasi.
+          </p>
+          <div class="social-links">
+            <a href="https://t.me/Biloldinov43" target="_blank" rel="noopener noreferrer" class="social-pill">Telegram</a>
+            <a href="https://instagram.com/biloldinov.43" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
+            <a href="#aloqa" class="social-pill">Email</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Foydali havolalar</h4>
+          <ul class="footer-links">
+            <li><a href="#bosh-sahifa">Bosh sahifa</a></li>
+            <li><a href="#kvartiralar">Kvartiralar katalogi</a></li>
+            <li><a href="#yangi-elonlar">Yangi e'lonlar</a></li>
+            <li><a href="#sevimlilar-bolimi">Sevimlilar</a></li>
+            <li><a href="#biz-haqimizda">Biz haqimizda</a></li>
+            <li><a href="#aloqa">Aloqa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Mashhur shaharlar</h4>
+          <ul class="footer-links">
+            <li><a href="#kvartiralar" class="footer-city-link" data-city="Toshkent">Toshkentda kvartiralar</a></li>
+            <li><a href="#kvartiralar" class="footer-city-link" data-city="Samarqand">Samarqandda kvartiralar</a></li>
+            <li><a href="#kvartiralar" class="footer-city-link" data-city="Buxoro">Buxoroda kvartiralar</a></li>
+            <li><a href="#kvartiralar" class="footer-city-link" data-city="Namangan">Namanganda kvartiralar</a></li>
+            <li><a href="#kvartiralar" class="footer-city-link" data-city="Andijon">Andijonda kvartiralar</a></li>
+            <li><a href="#kvartiralar" class="footer-city-link" data-city="Farg‘ona">Farg‘onada kvartiralar</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bog‘lanish ma'lumotlari</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+998950611012">+998 95 061 10 12</a></li>
+            <li><a href="#aloqa">Email manzili hozircha kiritilmagan</a></li>
+            <li><a href="https://t.me/Biloldinov43" target="_blank" rel="noopener noreferrer">@Biloldinov43</a></li>
+            <li>Manzil ma’lumotlari kiritilmagan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 BILOLDINOV HOUSE. Barcha huquqlar himoyalangan.</span>
+        <span>O‘zbekiston ko‘chmas mulk ijara platformasi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       9. KVARTIRA BATAFSIL MA'LUMOTI MODALI
+       ======================================================================== -->
+  <div class="modal-backdrop" id="detailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker" id="detailModalCategory">Kvartira tafsilotlari</span>
+          <h2 id="detailModalTitle" style="font-size:1.45rem; font-weight:800; color:var(--navy-900);"></h2>
+          <p id="detailModalAddress" style="color:var(--text-secondary); font-size:0.92rem; margin-top:0.2rem;"></p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeDetailModalBtn" aria-label="Oynani yopish">&times;</button>
+      </div>
+
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. E'LON JOYLASHTIRISH MODALI
+       ======================================================================== -->
+  <div class="modal-backdrop" id="postModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <div class="modal-dialog" style="max-width:740px;">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">Yangi e'lon qo‘shish</span>
+          <h2 id="postModalTitle" style="font-size:1.45rem; font-weight:800; color:var(--navy-900);">Kvartirani ijaraga joylashtirish</h2>
+          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.2rem;">
+            Ma'lumotlarni kiriting — e'lon darhol katalogda ko‘rinadi va localStorage'da saqlanadi.
+          </p>
+        </div>
+        <button type="button" class="modal-close-btn" id="closePostModalBtn" aria-label="Oynani yopish">&times;</button>
+      </div>
+
+      <form id="postListingForm" class="post-form-grid">
+        <div class="form-group">
+          <label for="postOwnerName" class="form-label">Ism *</label>
+          <input type="text" id="postOwnerName" class="form-control" placeholder="Masalan: Dilshod Rahimov" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postOwnerPhone" class="form-label">Telefon raqam *</label>
+          <input type="tel" id="postOwnerPhone" class="form-control" placeholder="+998 90 987 65 43" required />
+        </div>
+
+        <div class="form-group full-span">
+          <label for="postTitle" class="form-label">Kvartira nomi *</label>
+          <input type="text" id="postTitle" class="form-control" placeholder="Masalan: Chilonzorda 2 xonali zamonaviy kvartira" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postCity" class="form-label">Shahar *</label>
+          <select id="postCity" class="form-select" required>
+            <option value="">Shaharni tanlang</option>
+            <option value="Toshkent">Toshkent</option>
+            <option value="Samarqand">Samarqand</option>
+            <option value="Buxoro">Buxoro</option>
+            <option value="Namangan">Namangan</option>
+            <option value="Andijon">Andijon</option>
+            <option value="Farg‘ona">Farg‘ona</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postDistrict" class="form-label">Tuman *</label>
+          <select id="postDistrict" class="form-select" required>
+            <option value="">Avval shaharni tanlang</option>
+          </select>
+        </div>
+
+        <div class="form-group full-span">
+          <label for="postAddress" class="form-label">Aniq manzil *</label>
+          <input type="text" id="postAddress" class="form-control" placeholder="Ko‘cha nomi, uy va mo‘ljal" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postRooms" class="form-label">Xonalar soni *</label>
+          <select id="postRooms" class="form-select" required>
+            <option value="1">1 xona</option>
+            <option value="2" selected>2 xona</option>
+            <option value="3">3 xona</option>
+            <option value="4">4 xona</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postArea" class="form-label">Kvartira maydoni (m²) *</label>
+          <input type="number" id="postArea" class="form-control" placeholder="Masalan: 64" min="14" max="500" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postFloor" class="form-label">Qavati *</label>
+          <input type="number" id="postFloor" class="form-control" placeholder="Masalan: 5" min="1" max="40" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postPrice" class="form-label">Narxi (so‘mda) *</label>
+          <input type="number" id="postPrice" class="form-control" placeholder="Masalan: 4200000" min="50000" step="10000" required />
+        </div>
+
+        <div class="form-group">
+          <label for="postRentalType" class="form-label">Ijara turi *</label>
+          <select id="postRentalType" class="form-select" required>
+            <option value="Oylik">Oylik</option>
+            <option value="Kunlik">Kunlik</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postCategory" class="form-label">Kvartira turi *</label>
+          <select id="postCategory" class="form-select" required>
+            <option value="2 xonali kvartiralar">2 xonali kvartiralar</option>
+            <option value="1 xonali kvartiralar">1 xonali kvartiralar</option>
+            <option value="3 xonali kvartiralar">3 xonali kvartiralar</option>
+            <option value="4 xonali kvartiralar">4 xonali kvartiralar</option>
+            <option value="Lyuks kvartiralar">Lyuks kvartiralar</option>
+            <option value="Oilaviy kvartiralar">Oilaviy kvartiralar</option>
+            <option value="Talabalar uchun kvartiralar">Talabalar uchun kvartiralar</option>
+            <option value="Kunlik kvartiralar">Kunlik kvartiralar</option>
+            <option value="Uzoq muddatli kvartiralar">Uzoq muddatli kvartiralar</option>
+          </select>
+        </div>
+
+        <div class="form-group full-span">
+          <label class="form-label">Qulayliklar</label>
+          <div class="checkbox-row">
+            <label class="checkbox-item"><input type="checkbox" id="postFurniture" checked /> Mebel</label>
+            <label class="checkbox-item"><input type="checkbox" id="postWifi" checked /> Wi-Fi</label>
+            <label class="checkbox-item"><input type="checkbox" id="postAc" checked /> Konditsioner</label>
+            <label class="checkbox-item"><input type="checkbox" id="postWasher" checked /> Kir yuvish mashinasi</label>
+            <label class="checkbox-item"><input type="checkbox" id="postParking" /> Avtoturargoh</label>
+          </div>
+        </div>
+
+        <div class="form-group full-span">
+          <label for="postImageFile" class="form-label">Kvartira rasmini yuklash</label>
+          <input type="file" id="postImageFile" class="form-control" accept="image/*" style="padding-top:0.55rem;" />
+          <div class="image-preview-box" id="postImagePreview">
+            <img id="postPreviewImg" src="" alt="Yuklangan rasm ko‘rinishi" />
+          </div>
+        </div>
+
+        <div class="form-group full-span">
+          <label for="postDescription" class="form-label">Tavsif *</label>
+          <textarea id="postDescription" class="form-control" placeholder="Ta'mir holati, yaqin atrofdagi transport, maktab yoki bog‘chalar haqida yozing..." required></textarea>
+        </div>
+
+        <div class="form-group full-span" style="display:flex; gap:0.75rem; justify-content:flex-end; margin-top:0.25rem;">
+          <button type="button" class="btn-outline" id="cancelPostBtn">Bekor qilish</button>
+          <button type="submit" class="btn-primary">E'lonni joylashtirish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast xabarnomalar -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       11. ASOSIY JAVASCRIPT MANTIG‘I (30+ KVARTIRA, FILTR, SARALASH, STORAGE)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEYS = {
+        FAVORITES: "ijara_uy_favorites_v1",
+        USER_LISTINGS: "ijara_uy_user_listings_v1"
+      };
+
+      // Shaharlar va tumanlar xaritasi
+      const DISTRICTS_BY_CITY = {
+        "Toshkent": [
+          "Yunusobod tumani",
+          "Chilonzor tumani",
+          "Mirzo Ulug‘bek tumani",
+          "Yakkasaroy tumani",
+          "Shayxontohur tumani",
+          "Mirobod tumani",
+          "Sergeli tumani",
+          "Yashnobod tumani"
+        ],
+        "Samarqand": [
+          "Samarqand shahri markazi",
+          "Siyob hududi",
+          "Bog‘ishamol hududi",
+          "Registon atrofi"
+        ],
+        "Buxoro": [
+          "Buxoro shahri markazi",
+          "Labi Hovuz atrofi",
+          "G‘ijduvon yo‘nalishi",
+          "Bahouddin Naqshband ko‘chasi"
+        ],
+        "Namangan": [
+          "Namangan shahri markazi",
+          "Davlatobod tumani",
+          "Yangi Namangan tumani",
+          "Chorsu hududi"
+        ],
+        "Andijon": [
+          "Andijon shahri markazi",
+          "Bobur shoh ko‘chasi",
+          "O‘zbegim hududi",
+          "Mustaqillik maydoni"
+        ],
+        "Farg‘ona": [
+          "Farg‘ona shahri markazi",
+          "Al-Farg‘oniy ko‘chasi",
+          "Islom Karimov ko‘chasi",
+          "Qirguli hududi"
+        ]
+      };
+
+      // Sifatli interyer rasmlar to‘plami (galereya va kartochkalar uchun)
+      const PHOTO_BANK = [
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230f766e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e6fffa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%230f766e%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23164e63%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ecfeff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23f59e0b%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23f59e0b%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23164e63%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23164e63%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23f59e0b%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23f59e0b%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%2314532d%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f0fdf4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23facc15%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23facc15%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%2314532d%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%2314532d%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23facc15%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23facc15%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%231e3a8a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23eff6ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%231e3a8a%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%231e3a8a%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23134e4a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f0fdfa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23fde68a%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23fde68a%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23134e4a%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23134e4a%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23fde68a%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23fde68a%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23334155%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f8fafc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23f59e0b%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23f59e0b%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23334155%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23334155%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23f59e0b%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23f59e0b%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23365314%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f7fee7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23eab308%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23eab308%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23365314%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23365314%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23eab308%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23eab308%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23312e81%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23eef2ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23312e81%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23312e81%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23155e75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ecfeff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23fcd34d%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23fcd34d%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23155e75%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23155e75%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23fcd34d%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23fcd34d%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23064e3b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ecfdf5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cbd5e1%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%22800%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22950%22%20cy%3D%22140%22%20r%3D%22170%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.18%22%2F%3E%3Cpath%20d%3D%22M0%20610%20Q300%20520%20600%20610%20T1200%20590%20V800%20H0Z%22%20fill%3D%22%23071b1a%22%20opacity%3D%22.45%22%2F%3E%3Crect%20x%3D%22190%22%20y%3D%22270%22%20width%3D%22820%22%20height%3D%22390%22%20rx%3D%2218%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Cpath%20d%3D%22M140%20300%20L600%2070%20L1060%20300Z%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%22270%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23064e3b%22%2F%3E%3Crect%20x%3D%22740%22%20y%3D%22365%22%20width%3D%22190%22%20height%3D%22160%22%20rx%3D%228%22%20fill%3D%22%23064e3b%22%2F%3E%3Cpath%20d%3D%22M270%20445h190M365%20365v160M740%20445h190M835%20365v160%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20opacity%3D%22.75%22%2F%3E%3Crect%20x%3D%22515%22%20y%3D%22430%22%20width%3D%22170%22%20height%3D%22230%22%20rx%3D%228%22%20fill%3D%22%237c4a2d%22%2F%3E%3Ccircle%20cx%3D%22655%22%20cy%3D%22550%22%20r%3D%228%22%20fill%3D%22%23fbbf24%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22600%22%20width%3D%221020%22%20height%3D%2218%22%20rx%3D%229%22%20fill%3D%22%23fbbf24%22%20opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22600%22%20y%3D%22740%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3EBILOLDINOV%20HOUSE%3C%2Ftext%3E%3C%2Fsvg%3E'
+      ];
+
+      // 32 ta tayyor ijara kvartira e'lonlari
+      const INITIAL_APARTMENTS = [
+        {
+          id: 1,
+          title: "Yunusobodda 2 xonali zamonaviy kvartira",
+          city: "Toshkent",
+          district: "Yunusobod tumani",
+          address: "Amir Temur ko‘chasi, 94-uy, Bodomzor metrosi yaqinida",
+          rooms: 2,
+          area: 62,
+          floor: 6,
+          price: 4500000,
+          rentalType: "Oylik",
+          category: "2 xonali kvartiralar",
+          isNew: true,
+          views: 418,
+          createdAt: 1732500000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Rustam Alimov",
+          ownerPhone: "+998 90 345 12 88",
+          telegram: "rustam_ijara",
+          description: "Yevrota'mir qilingan, barcha zarur maishiy texnika va mebel bilan jihozlangan 2 xonali kvartira. Metro va supermarket piyoda 4 daqiqalik masofada.",
+          images: [PHOTO_BANK[0], PHOTO_BANK[1], PHOTO_BANK[2]]
+        },
+        {
+          id: 2,
+          title: "Chilonzorda shinam 1 xonali studiya",
+          city: "Toshkent",
+          district: "Chilonzor tumani",
+          address: "Bunyodkor shoh ko‘chasi, 18-kvartal, 12-uy",
+          rooms: 1,
+          area: 42,
+          floor: 4,
+          price: 3200000,
+          rentalType: "Oylik",
+          category: "1 xonali kvartiralar",
+          isNew: true,
+          views: 529,
+          createdAt: 1732490000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: false,
+          ownerName: "Nodira Qodirova",
+          ownerPhone: "+998 93 512 77 01",
+          telegram: "nodira_uy",
+          description: "Yorug‘ va ozoda 1 xonali kvartira. Yangi oshxona jihozlari, tez internet (Wi-Fi) va qulay ish burchagi mavjud. Yolg‘iz yashovchilar yoki yosh mutaxassislar uchun a'lo tanlov.",
+          images: [PHOTO_BANK[1], PHOTO_BANK[3], PHOTO_BANK[8]]
+        },
+        {
+          id: 3,
+          title: "Mirzo Ulug‘bekda 3 xonali oilaviy uy",
+          city: "Toshkent",
+          district: "Mirzo Ulug‘bek tumani",
+          address: "Buyuk Ipak Yo‘li ko‘chasi, 152-uy",
+          rooms: 3,
+          area: 88,
+          floor: 7,
+          price: 6800000,
+          rentalType: "Oylik",
+          category: "Oilaviy kvartiralar",
+          isNew: false,
+          views: 312,
+          createdAt: 1732400000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Otabek Xolmatov",
+          ownerPhone: "+998 97 711 44 90",
+          telegram: "otabek_realty",
+          description: "Keng zal, ikkita yotoqxona va alohida oshxonaga ega oilaviy kvartira. Hovlida bolalar maydonchasi, maktab va bog‘cha juda yaqin.",
+          images: [PHOTO_BANK[2], PHOTO_BANK[5], PHOTO_BANK[6]]
+        },
+        {
+          id: 4,
+          title: "Yakkasaroyda VIP lyuks apartament",
+          city: "Toshkent",
+          district: "Yakkasaroy tumani",
+          address: "Shota Rustaveli ko‘chasi, 53-uy",
+          rooms: 3,
+          area: 105,
+          floor: 11,
+          price: 11500000,
+          rentalType: "Oylik",
+          category: "Lyuks kvartiralar",
+          isNew: true,
+          views: 645,
+          createdAt: 1732480000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Kamola Azizova",
+          ownerPhone: "+998 90 998 22 33",
+          telegram: "kamola_vip",
+          description: "Dizaynerlik ta'miri, panoramali derazalar, ikkita konditsioner, idish yuvish mashinasi va yerosti avtoturargohga ega premium darajadagi kvartira.",
+          images: [PHOTO_BANK[4], PHOTO_BANK[6], PHOTO_BANK[0]]
+        },
+        {
+          id: 5,
+          title: "Mirobodda kunlik qulay kvartira",
+          city: "Toshkent",
+          district: "Mirobod tumani",
+          address: "Oybek ko‘chasi, 29-uy, Temir yo‘l vokzali yaqinida",
+          rooms: 2,
+          area: 58,
+          floor: 5,
+          price: 420000,
+          rentalType: "Kunlik",
+          category: "Kunlik kvartiralar",
+          isNew: false,
+          views: 780,
+          createdAt: 1732350000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Sanjarbek Ergashev",
+          ownerPhone: "+998 99 820 55 19",
+          telegram: "sanjar_kunlik",
+          description: "Xizmat safari yoki shahar mehmonlari uchun toza choyshablar, sochiqlar, tezkor Wi-Fi va to‘liq jihozlangan oshxonaga ega kunlik kvartira.",
+          images: [PHOTO_BANK[3], PHOTO_BANK[7], PHOTO_BANK[1]]
+        },
+        {
+          id: 6,
+          title: "Shayxontohurda talabalar uchun 2 xonali uy",
+          city: "Toshkent",
+          district: "Shayxontohur tumani",
+          address: "Navoiy ko‘chasi, 44-uy",
+          rooms: 2,
+          area: 56,
+          floor: 3,
+          price: 2900000,
+          rentalType: "Oylik",
+          category: "Talabalar uchun kvartiralar",
+          isNew: true,
+          views: 490,
+          createdAt: 1732470000000,
+          furniture: true,
+          wifi: true,
+          ac: false,
+          washer: true,
+          parking: false,
+          ownerName: "Zulfiya Nazarova",
+          ownerPhone: "+998 91 164 89 02",
+          telegram: "zulfiya_talaba",
+          description: "Oliy o‘quv yurtlariga yaqin, o‘qish va dars tayyorlash uchun qulay stol-stullar hamda barqaror Wi-Fi internetga ega kvartira.",
+          images: [PHOTO_BANK[7], PHOTO_BANK[8], PHOTO_BANK[0]]
+        },
+        {
+          id: 7,
+          title: "Sergelida uzoq muddatga 2 xonali kvartira",
+          city: "Toshkent",
+          district: "Sergeli tumani",
+          address: "Sergeli-7 dahasi, 31-uy, metro bekati yonida",
+          rooms: 2,
+          area: 60,
+          floor: 8,
+          price: 3400000,
+          rentalType: "Oylik",
+          category: "Uzoq muddatli kvartiralar",
+          isNew: false,
+          views: 265,
+          createdAt: 1732300000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Ulug‘bek Mahmudov",
+          ownerPhone: "+998 94 601 38 77",
+          telegram: "ulugbek_sergeli",
+          description: "Kamida 6 oydan uzoq muddatga ijaraga beriladi. Yangi lift, toza kirish yo‘lagi va qulay transport qatnoviga ega kvartira.",
+          images: [PHOTO_BANK[5], PHOTO_BANK[2], PHOTO_BANK[3]]
+        },
+        {
+          id: 8,
+          title: "Yashnobodda 4 xonali keng xonadon",
+          city: "Toshkent",
+          district: "Yashnobod tumani",
+          address: "Farg‘ona yo‘li ko‘chasi, 119-uy",
+          rooms: 4,
+          area: 118,
+          floor: 9,
+          price: 7900000,
+          rentalType: "Oylik",
+          category: "4 xonali kvartiralar",
+          isNew: false,
+          views: 224,
+          createdAt: 1732250000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Farhod Rustamov",
+          ownerPhone: "+998 90 177 63 40",
+          telegram: "farhod_4xonali",
+          description: "Katta oilalar uchun juda qulay 4 xonali kvartira. Ikki sanuzel, keng balkon va barcha zarur jihozlar mavjud.",
+          images: [PHOTO_BANK[6], PHOTO_BANK[4], PHOTO_BANK[5]]
+        },
+        {
+          id: 9,
+          title: "Samarqand markazida 2 xonali zamonaviy uy",
+          city: "Samarqand",
+          district: "Samarqand shahri markazi",
+          address: "Mirzo Ulug‘bek ko‘chasi, 76-uy",
+          rooms: 2,
+          area: 65,
+          floor: 5,
+          price: 3600000,
+          rentalType: "Oylik",
+          category: "2 xonali kvartiralar",
+          isNew: true,
+          views: 389,
+          createdAt: 1732460000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Shavkat Olimov",
+          ownerPhone: "+998 91 520 11 45",
+          telegram: "shavkat_sam",
+          description: "Samarqand shahrining qoq markazida joylashgan, toza va shinam 2 xonali kvartira. Do‘konlar, kafe va jamoat transporti yaqin.",
+          images: [PHOTO_BANK[8], PHOTO_BANK[0], PHOTO_BANK[2]]
+        },
+        {
+          id: 10,
+          title: "Registon yaqinida kunlik lyuks kvartira",
+          city: "Samarqand",
+          district: "Registon atrofi",
+          address: "Registon ko‘chasi, 24-uy",
+          rooms: 2,
+          area: 68,
+          floor: 3,
+          price: 480000,
+          rentalType: "Kunlik",
+          category: "Kunlik kvartiralar",
+          isNew: true,
+          views: 612,
+          createdAt: 1732450000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Dilnoza Karimova",
+          ownerPhone: "+998 93 341 90 21",
+          telegram: "dilnoza_registon",
+          description: "Tarixiy obidalarga yaqin, sayyohlar va oilaviy tashrifchilar uchun barcha qulayliklarga ega kunlik kvartira.",
+          images: [PHOTO_BANK[4], PHOTO_BANK[1], PHOTO_BANK[6]]
+        },
+        {
+          id: 11,
+          title: "Siyob hududida 3 xonali oilaviy kvartira",
+          city: "Samarqand",
+          district: "Siyob hududi",
+          address: "Dahbed ko‘chasi, 88-uy",
+          rooms: 3,
+          area: 86,
+          floor: 4,
+          price: 4400000,
+          rentalType: "Oylik",
+          category: "Oilaviy kvartiralar",
+          isNew: false,
+          views: 198,
+          createdAt: 1732220000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Akmal Jo‘rayev",
+          ownerPhone: "+998 90 219 54 66",
+          telegram: "akmal_siyob",
+          description: "Tinch mahallada joylashgan 3 xonali oilaviy kvartira. Bolalar uchun xavfsiz hovli va qulay avtoturargoh bor.",
+          images: [PHOTO_BANK[2], PHOTO_BANK[9], PHOTO_BANK[3]]
+        },
+        {
+          id: 12,
+          title: "Bog‘ishamol hududida 1 xonali kvartira",
+          city: "Samarqand",
+          district: "Bog‘ishamol hududi",
+          address: "Gagarin ko‘chasi, 61-uy",
+          rooms: 1,
+          area: 39,
+          floor: 2,
+          price: 2200000,
+          rentalType: "Oylik",
+          category: "1 xonali kvartiralar",
+          isNew: false,
+          views: 274,
+          createdAt: 1732200000000,
+          furniture: true,
+          wifi: true,
+          ac: false,
+          washer: true,
+          parking: false,
+          ownerName: "Munira Xasanova",
+          ownerPhone: "+998 97 912 30 58",
+          telegram: "munira_sam1",
+          description: "Ixcham, tartibli va arzon narxdagi 1 xonali kvartira. Talabalar va yolg‘iz yashovchilar uchun juda mos.",
+          images: [PHOTO_BANK[1], PHOTO_BANK[8], PHOTO_BANK[7]]
+        },
+        {
+          id: 13,
+          title: "Buxoro markazida 2 xonali qulay kvartira",
+          city: "Buxoro",
+          district: "Buxoro shahri markazi",
+          address: "Ibrohim Mo‘minov ko‘chasi, 19-uy",
+          rooms: 2,
+          area: 60,
+          floor: 4,
+          price: 3100000,
+          rentalType: "Oylik",
+          category: "2 xonali kvartiralar",
+          isNew: true,
+          views: 305,
+          createdAt: 1732440000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Bobur Rahmonov",
+          ownerPhone: "+998 91 405 67 12",
+          telegram: "bobur_buxoro",
+          description: "Zamonaviy ta'mirlangan, salqin va yorug‘ 2 xonali kvartira. Markaziy bozor va transport bekatlariga yaqin.",
+          images: [PHOTO_BANK[9], PHOTO_BANK[0], PHOTO_BANK[5]]
+        },
+        {
+          id: 14,
+          title: "Labi Hovuz yonida kunlik apartament",
+          city: "Buxoro",
+          district: "Labi Hovuz atrofi",
+          address: "Baho‘ddin Naqshband ko‘chasi, 42-uy",
+          rooms: 2,
+          area: 55,
+          floor: 2,
+          price: 390000,
+          rentalType: "Kunlik",
+          category: "Kunlik kvartiralar",
+          isNew: false,
+          views: 462,
+          createdAt: 1732180000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: false,
+          ownerName: "Shahnoza Hamidova",
+          ownerPhone: "+998 93 650 14 89",
+          telegram: "shahnoza_bukhara",
+          description: "Qadimiy Buxoro markazida joylashgan, mehmonlar uchun barcha qulayliklar yaratilgan shinam kunlik kvartira.",
+          images: [PHOTO_BANK[3], PHOTO_BANK[6], PHOTO_BANK[2]]
+        },
+        {
+          id: 15,
+          title: "Buxoroda 3 xonali oilaviy kvartira",
+          city: "Buxoro",
+          district: "G‘ijduvon yo‘nalishi",
+          address: "Mustaqillik ko‘chasi, 104-uy",
+          rooms: 3,
+          area: 84,
+          floor: 6,
+          price: 3900000,
+          rentalType: "Oylik",
+          category: "3 xonali kvartiralar",
+          isNew: false,
+          views: 176,
+          createdAt: 1732150000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Jamshid Safarov",
+          ownerPhone: "+998 90 714 29 03",
+          telegram: "jamshid_bux",
+          description: "Keng xonalar, sifatli mebel va oilaviy muhit uchun qulay sharoitlarga ega 3 xonali kvartira.",
+          images: [PHOTO_BANK[5], PHOTO_BANK[8], PHOTO_BANK[1]]
+        },
+        {
+          id: 16,
+          title: "Namanganda 2 xonali yangi ta'mirli uy",
+          city: "Namangan",
+          district: "Davlatobod tumani",
+          address: "Islom Karimov shoh ko‘chasi, 71-uy",
+          rooms: 2,
+          area: 63,
+          floor: 7,
+          price: 2800000,
+          rentalType: "Oylik",
+          category: "2 xonali kvartiralar",
+          isNew: true,
+          views: 288,
+          createdAt: 1732430000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Doniyorbek Mamatov",
+          ownerPhone: "+998 94 318 76 50",
+          telegram: "doniyor_namangan",
+          description: "Davlatobod tumanidagi zamonaviy ko‘p qavatli uyda joylashgan, barcha jihozlari bilan tayyor 2 xonali kvartira.",
+          images: [PHOTO_BANK[0], PHOTO_BANK[7], PHOTO_BANK[4]]
+        },
+        {
+          id: 17,
+          title: "Namangan shahrida talabalar uchun 1 xonali kvartira",
+          city: "Namangan",
+          district: "Namangan shahri markazi",
+          address: "Boborahim Mashrab ko‘chasi, 33-uy",
+          rooms: 1,
+          area: 38,
+          floor: 3,
+          price: 1850000,
+          rentalType: "Oylik",
+          category: "Talabalar uchun kvartiralar",
+          isNew: false,
+          views: 334,
+          createdAt: 1732120000000,
+          furniture: true,
+          wifi: true,
+          ac: false,
+          washer: true,
+          parking: false,
+          ownerName: "Malika Abdullayeva",
+          ownerPhone: "+998 91 360 42 18",
+          telegram: "malika_nam",
+          description: "Talabalar uchun hamyonbop va xavfsiz 1 xonali kvartira. Internet va zarur maishiy buyumlar mavjud.",
+          images: [PHOTO_BANK[7], PHOTO_BANK[1], PHOTO_BANK[9]]
+        },
+        {
+          id: 18,
+          title: "Yangi Namanganda 3 xonali lyuks kvartira",
+          city: "Namangan",
+          district: "Yangi Namangan tumani",
+          address: "Uychi ko‘chasi, 128-uy",
+          rooms: 3,
+          area: 92,
+          floor: 8,
+          price: 4100000,
+          rentalType: "Oylik",
+          category: "Lyuks kvartiralar",
+          isNew: true,
+          views: 241,
+          createdAt: 1732420000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Sherzod Yusupov",
+          ownerPhone: "+998 90 555 81 94",
+          telegram: "sherzod_nam_vip",
+          description: "Keng va yorug‘ 3 xonali kvartira, zamonaviy jihozlar va chiroyli manzarali balkon bilan jihozlangan.",
+          images: [PHOTO_BANK[4], PHOTO_BANK[2], PHOTO_BANK[6]]
+        },
+        {
+          id: 19,
+          title: "Andijon markazida 2 xonali qulay kvartira",
+          city: "Andijon",
+          district: "Andijon shahri markazi",
+          address: "Bobur shoh ko‘chasi, 49-uy",
+          rooms: 2,
+          area: 61,
+          floor: 5,
+          price: 2750000,
+          rentalType: "Oylik",
+          category: "2 xonali kvartiralar",
+          isNew: false,
+          views: 295,
+          createdAt: 1732100000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Bekzod To‘xtayev",
+          ownerPhone: "+998 93 780 19 64",
+          telegram: "bekzod_andijon",
+          description: "Andijon markazida joylashgan, barcha qulayliklarga ega 2 xonali kvartira. Markaziy yo‘lga yaqin.",
+          images: [PHOTO_BANK[2], PHOTO_BANK[8], PHOTO_BANK[0]]
+        },
+        {
+          id: 20,
+          title: "Andijonda 4 xonali oilaviy xonadon",
+          city: "Andijon",
+          district: "Mustaqillik maydoni",
+          address: "Mustaqillik shoh ko‘chasi, 85-uy",
+          rooms: 4,
+          area: 112,
+          floor: 6,
+          price: 4900000,
+          rentalType: "Oylik",
+          category: "4 xonali kvartiralar",
+          isNew: true,
+          views: 187,
+          createdAt: 1732410000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Gulnora Sodiqova",
+          ownerPhone: "+998 97 234 65 11",
+          telegram: "gulnora_and",
+          description: "Katta oilalar uchun mo‘ljallangan 4 xonali shinam kvartira. Toza, yorug‘ va uzoq muddatga ijaraga beriladi.",
+          images: [PHOTO_BANK[6], PHOTO_BANK[5], PHOTO_BANK[3]]
+        },
+        {
+          id: 21,
+          title: "Andijonda kunlik shinam kvartira",
+          city: "Andijon",
+          district: "O‘zbegim hududi",
+          address: "O‘zbegim ko‘chasi, 17-uy",
+          rooms: 1,
+          area: 44,
+          floor: 4,
+          price: 260000,
+          rentalType: "Kunlik",
+          category: "Kunlik kvartiralar",
+          isNew: false,
+          views: 356,
+          createdAt: 1732080000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Islomjon Qosimov",
+          ownerPhone: "+998 90 622 47 80",
+          telegram: "islom_kunlik_and",
+          description: "Qisqa muddatga tashrif buyuruvchilar uchun barcha sharoitlari mavjud toza va qulay kvartira.",
+          images: [PHOTO_BANK[1], PHOTO_BANK[9], PHOTO_BANK[7]]
+        },
+        {
+          id: 22,
+          title: "Farg‘ona markazida 2 xonali kvartira",
+          city: "Farg‘ona",
+          district: "Farg‘ona shahri markazi",
+          address: "Al-Farg‘oniy ko‘chasi, 67-uy",
+          rooms: 2,
+          area: 64,
+          floor: 5,
+          price: 3000000,
+          rentalType: "Oylik",
+          category: "Uzoq muddatli kvartiralar",
+          isNew: true,
+          views: 342,
+          createdAt: 1732405000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Aziza Mahmudjonova",
+          ownerPhone: "+998 91 670 88 25",
+          telegram: "aziza_fargona",
+          description: "Yashil va sokin Farg‘ona shahrining markazida joylashgan, uzoq muddatli ijaraga qulay 2 xonali kvartira.",
+          images: [PHOTO_BANK[8], PHOTO_BANK[4], PHOTO_BANK[2]]
+        },
+        {
+          id: 23,
+          title: "Qirguli hududida 3 xonali oilaviy uy",
+          city: "Farg‘ona",
+          district: "Qirguli hududi",
+          address: "Qirguli ko‘chasi, 52-uy",
+          rooms: 3,
+          area: 82,
+          floor: 3,
+          price: 3500000,
+          rentalType: "Oylik",
+          category: "Oilaviy kvartiralar",
+          isNew: false,
+          views: 215,
+          createdAt: 1732050000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Ravshanbek Mirzaev",
+          ownerPhone: "+998 90 411 93 72",
+          telegram: "ravshan_qirguli",
+          description: "Havo aylanishi juda yaxshi, tinch va xavfsiz hududda joylashgan 3 xonali oilaviy kvartira.",
+          images: [PHOTO_BANK[5], PHOTO_BANK[1], PHOTO_BANK[6]]
+        },
+        {
+          id: 24,
+          title: "Farg‘onada 1 xonali zamonaviy studiya",
+          city: "Farg‘ona",
+          district: "Islom Karimov ko‘chasi",
+          address: "Islom Karimov ko‘chasi, 29-uy",
+          rooms: 1,
+          area: 40,
+          floor: 6,
+          price: 2100000,
+          rentalType: "Oylik",
+          category: "1 xonali kvartiralar",
+          isNew: false,
+          views: 259,
+          createdAt: 1732020000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: false,
+          ownerName: "Laylo Umarova",
+          ownerPhone: "+998 93 902 15 44",
+          telegram: "laylo_fargona",
+          description: "Zamonaviy uslubda jihozlangan, yorug‘ va qulay 1 xonali kvartira. Markaziy ko‘chaga yaqin.",
+          images: [PHOTO_BANK[3], PHOTO_BANK[8], PHOTO_BANK[0]]
+        },
+        {
+          id: 25,
+          title: "Chilonzorda 3 xonali qulay kvartira",
+          city: "Toshkent",
+          district: "Chilonzor tumani",
+          address: "Lutfiy ko‘chasi, 47-uy",
+          rooms: 3,
+          area: 78,
+          floor: 4,
+          price: 5300000,
+          rentalType: "Oylik",
+          category: "3 xonali kvartiralar",
+          isNew: false,
+          views: 377,
+          createdAt: 1732000000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Temur Saidov",
+          ownerPhone: "+998 90 808 56 12",
+          telegram: "temur_chilonzor",
+          description: "Oila uchun barcha qulayliklarga ega, keng va ozoda 3 xonali kvartira. Yaqin atrofda bozor va maktab bor.",
+          images: [PHOTO_BANK[2], PHOTO_BANK[4], PHOTO_BANK[7]]
+        },
+        {
+          id: 26,
+          title: "Yunusobodda 1 xonali ixcham kvartira",
+          city: "Toshkent",
+          district: "Yunusobod tumani",
+          address: "Ahmad Donish ko‘chasi, 65-uy",
+          rooms: 1,
+          area: 37,
+          floor: 2,
+          price: 2850000,
+          rentalType: "Oylik",
+          category: "Talabalar uchun kvartiralar",
+          isNew: false,
+          views: 410,
+          createdAt: 1731980000000,
+          furniture: true,
+          wifi: true,
+          ac: false,
+          washer: true,
+          parking: false,
+          ownerName: "Nilufar Jumayeva",
+          ownerPhone: "+998 97 440 71 29",
+          telegram: "nilufar_yunusobod",
+          description: "Metroga yaqin, ozoda va qulay 1 xonali kvartira. Talaba yoki yosh mutaxassis uchun mos.",
+          images: [PHOTO_BANK[7], PHOTO_BANK[0], PHOTO_BANK[9]]
+        },
+        {
+          id: 27,
+          title: "Mirobodda 3 xonali biznes-klass uy",
+          city: "Toshkent",
+          district: "Mirobod tumani",
+          address: "Taras Shevchenko ko‘chasi, 38-uy",
+          rooms: 3,
+          area: 96,
+          floor: 8,
+          price: 8900000,
+          rentalType: "Oylik",
+          category: "Lyuks kvartiralar",
+          isNew: true,
+          views: 504,
+          createdAt: 1732402000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Oybek Karimov",
+          ownerPhone: "+998 90 129 34 78",
+          telegram: "oybek_mirobod",
+          description: "Markaziy biznes hududida joylashgan, yuqori sifatli jihozlangan va qo‘riqlanadigan hududga ega 3 xonali kvartira.",
+          images: [PHOTO_BANK[6], PHOTO_BANK[3], PHOTO_BANK[4]]
+        },
+        {
+          id: 28,
+          title: "Samarqandda 4 xonali keng xonadon",
+          city: "Samarqand",
+          district: "Samarqand shahri markazi",
+          address: "Rudakiy ko‘chasi, 110-uy",
+          rooms: 4,
+          area: 120,
+          floor: 7,
+          price: 6200000,
+          rentalType: "Oylik",
+          category: "4 xonali kvartiralar",
+          isNew: false,
+          views: 192,
+          createdAt: 1731950000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Murodjon Halimov",
+          ownerPhone: "+998 91 550 28 91",
+          telegram: "murod_sam4",
+          description: "Katta oilalar uchun juda keng va shinam 4 xonali kvartira. Barcha xonalarda qulay sharoitlar yaratilgan.",
+          images: [PHOTO_BANK[5], PHOTO_BANK[6], PHOTO_BANK[8]]
+        },
+        {
+          id: 29,
+          title: "Buxoroda uzoq muddatga 2 xonali kvartira",
+          city: "Buxoro",
+          district: "Bahouddin Naqshband ko‘chasi",
+          address: "Baho‘ddin Naqshband ko‘chasi, 145-uy",
+          rooms: 2,
+          area: 59,
+          floor: 5,
+          price: 2950000,
+          rentalType: "Oylik",
+          category: "Uzoq muddatli kvartiralar",
+          isNew: false,
+          views: 164,
+          createdAt: 1731920000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Xurshid Nazarov",
+          ownerPhone: "+998 93 488 12 06",
+          telegram: "xurshid_bux",
+          description: "Uzoq muddatga ijaraga beriladigan, toza va barcha zarur maishiy jihozlarga ega 2 xonali kvartira.",
+          images: [PHOTO_BANK[9], PHOTO_BANK[2], PHOTO_BANK[1]]
+        },
+        {
+          id: 30,
+          title: "Namanganda kunlik qulay kvartira",
+          city: "Namangan",
+          district: "Chorsu hududi",
+          address: "Chorsu maydoni, 14-uy",
+          rooms: 2,
+          area: 54,
+          floor: 3,
+          price: 280000,
+          rentalType: "Kunlik",
+          category: "Kunlik kvartiralar",
+          isNew: false,
+          views: 318,
+          createdAt: 1731900000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: false,
+          ownerName: "Anvarjon Soliyev",
+          ownerPhone: "+998 94 210 59 33",
+          telegram: "anvar_kunlik_nam",
+          description: "Mehmonlar va xizmat safaridagilar uchun toza, shinam va qulay kunlik kvartira.",
+          images: [PHOTO_BANK[0], PHOTO_BANK[3], PHOTO_BANK[8]]
+        },
+        {
+          id: 31,
+          title: "Andijonda 3 xonali zamonaviy kvartira",
+          city: "Andijon",
+          district: "Bobur shoh ko‘chasi",
+          address: "Bobur shoh ko‘chasi, 122-uy",
+          rooms: 3,
+          area: 80,
+          floor: 5,
+          price: 3650000,
+          rentalType: "Oylik",
+          category: "3 xonali kvartiralar",
+          isNew: true,
+          views: 229,
+          createdAt: 1732401000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Nodirbek Yo‘ldoshev",
+          ownerPhone: "+998 90 541 73 19",
+          telegram: "nodir_and3",
+          description: "Chiroyli ta'mirlangan, keng zal va ikkita yotoqxonaga ega 3 xonali kvartira.",
+          images: [PHOTO_BANK[4], PHOTO_BANK[5], PHOTO_BANK[1]]
+        },
+        {
+          id: 32,
+          title: "Farg‘onada kunlik shinam kvartira",
+          city: "Farg‘ona",
+          district: "Al-Farg‘oniy ko‘chasi",
+          address: "Al-Farg‘oniy ko‘chasi, 21-uy",
+          rooms: 2,
+          area: 57,
+          floor: 4,
+          price: 310000,
+          rentalType: "Kunlik",
+          category: "Kunlik kvartiralar",
+          isNew: false,
+          views: 284,
+          createdAt: 1731880000000,
+          furniture: true,
+          wifi: true,
+          ac: true,
+          washer: true,
+          parking: true,
+          ownerName: "Mohira Rasulova",
+          ownerPhone: "+998 91 209 64 51",
+          telegram: "mohira_kunlik_far",
+          description: "Farg‘ona markazida joylashgan, tez internet, konditsioner va toza jihozlarga ega kunlik kvartira.",
+          images: [PHOTO_BANK[6], PHOTO_BANK[7], PHOTO_BANK[2]]
+        }
+      ];
+
+      // Ilova holati (State)
+      const state = {
+        favorites: loadFavorites(),
+        userListings: loadUserListings(),
+        filters: {
+          city: "",
+          district: "",
+          category: "",
+          minPrice: "",
+          maxPrice: "",
+          rooms: "",
+          rentalType: "",
+          onlyNew: false
+        },
+        sortBy: "newest",
+        uploadedImageDataUrl: ""
+      };
+
+      // DOM elementlari
+      const dom = {
+        heroSearchForm: document.getElementById("heroSearchForm"),
+        heroCity: document.getElementById("heroCity"),
+        heroDistrict: document.getElementById("heroDistrict"),
+        heroType: document.getElementById("heroType"),
+        heroPriceRange: document.getElementById("heroPriceRange"),
+        heroRooms: document.getElementById("heroRooms"),
+        heroTotalCount: document.getElementById("heroTotalCount"),
+
+        filterCity: document.getElementById("filterCity"),
+        filterDistrict: document.getElementById("filterDistrict"),
+        filterMinPrice: document.getElementById("filterMinPrice"),
+        filterMaxPrice: document.getElementById("filterMaxPrice"),
+        filterRooms: document.getElementById("filterRooms"),
+        filterRentalType: document.getElementById("filterRentalType"),
+        sortSelect: document.getElementById("sortSelect"),
+        typePillsContainer: document.getElementById("typePillsContainer"),
+        toggleNewOnlyBtn: document.getElementById("toggleNewOnlyBtn"),
+        resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+        emptyResetBtn: document.getElementById("emptyResetBtn"),
+
+        propertiesGrid: document.getElementById("propertiesGrid"),
+        emptySearchBox: document.getElementById("emptySearchBox"),
+        resultsCount: document.getElementById("resultsCount"),
+
+        favoritesGrid: document.getElementById("favoritesGrid"),
+        emptyFavoritesBox: document.getElementById("emptyFavoritesBox"),
+        clearFavoritesBtn: document.getElementById("clearFavoritesBtn"),
+        navFavoritesBtn: document.getElementById("navFavoritesBtn"),
+        navFavCount: document.getElementById("navFavCount"),
+        mobileFavCount: document.getElementById("mobileFavCount"),
+
+        hamburgerBtn: document.getElementById("hamburgerBtn"),
+        closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+        mobileDrawer: document.getElementById("mobileDrawer"),
+        mobileBackdrop: document.getElementById("mobileBackdrop"),
+
+        detailModalBackdrop: document.getElementById("detailModalBackdrop"),
+        closeDetailModalBtn: document.getElementById("closeDetailModalBtn"),
+        detailModalTitle: document.getElementById("detailModalTitle"),
+        detailModalAddress: document.getElementById("detailModalAddress"),
+        detailModalCategory: document.getElementById("detailModalCategory"),
+        detailModalBody: document.getElementById("detailModalBody"),
+
+        postModalBackdrop: document.getElementById("postModalBackdrop"),
+        openPostModalBtn: document.getElementById("openPostModalBtn"),
+        mobilePostBtn: document.getElementById("mobilePostBtn"),
+        closePostModalBtn: document.getElementById("closePostModalBtn"),
+        cancelPostBtn: document.getElementById("cancelPostBtn"),
+        postListingForm: document.getElementById("postListingForm"),
+        postCity: document.getElementById("postCity"),
+        postDistrict: document.getElementById("postDistrict"),
+        postImageFile: document.getElementById("postImageFile"),
+        postImagePreview: document.getElementById("postImagePreview"),
+        postPreviewImg: document.getElementById("postPreviewImg"),
+
+        contactForm: document.getElementById("contactForm"),
+        toastContainer: document.getElementById("toastContainer")
+      };
+
+      // ========================================================================
+      // YORDAMCHI FUNKSIYALAR & LOCALSTORAGE
+      // ========================================================================
+      function loadFavorites() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.FAVORITES);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.map(Number) : [];
+        } catch (err) {
+          console.error("Sevimlilarni o‘qishda xatolik:", err);
+          return [];
+        }
+      }
+
+      function saveFavorites() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+        } catch (err) {
+          console.error("Sevimlilarni saqlashda xatolik:", err);
+        }
+      }
+
+      function loadUserListings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.USER_LISTINGS);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          console.error("Foydalanuvchi e'lonlarini o‘qishda xatolik:", err);
+          return [];
+        }
+      }
+
+      function saveUserListings() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.USER_LISTINGS, JSON.stringify(state.userListings));
+        } catch (err) {
+          console.error("E'lonlarni saqlashda xatolik:", err);
+        }
+      }
+
+      function getAllApartments() {
+        return [...state.userListings, ...INITIAL_APARTMENTS];
+      }
+
+      function formatSum(amount) {
+        return Number(amount || 0).toLocaleString("uz-UZ").replace(/,/g, " ") + " so‘m";
+      }
+
+      function showToast(message) {
+        const toast = document.createElement("div");
+        toast.className = "toast-msg";
+        toast.textContent = message;
+        dom.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          toast.style.transition = "all 0.25s ease";
+          setTimeout(() => toast.remove(), 250);
+        }, 3000);
+      }
+
+      function populateDistricts(selectElement, city, selectedDistrict = "") {
+        selectElement.innerHTML = "";
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = city ? "Barcha tumanlar" : "Avval shaharni tanlang";
+        selectElement.appendChild(defaultOpt);
+
+        if (city && DISTRICTS_BY_CITY[city]) {
+          DISTRICTS_BY_CITY[city].forEach((dist) => {
+            const opt = document.createElement("option");
+            opt.value = dist;
+            opt.textContent = dist;
+            if (dist === selectedDistrict) opt.selected = true;
+            selectElement.appendChild(opt);
+          });
+        }
+      }
+
+      // ========================================================================
+      // FILTRLASH VA SARALASH LOGIKASI
+      // ========================================================================
+      function getFilteredAndSortedApartments() {
+        const {
+          city,
+          district,
+          category,
+          minPrice,
+          maxPrice,
+          rooms,
+          rentalType,
+          onlyNew
+        } = state.filters;
+
+        const minVal = minPrice !== "" ? Number(minPrice) : null;
+        const maxVal = maxPrice !== "" ? Number(maxPrice) : null;
+        const roomsVal = rooms !== "" ? Number(rooms) : null;
+
+        let list = getAllApartments().filter((apt) => {
+          if (city && apt.city !== city) return false;
+          if (district && apt.district !== district) return false;
+          if (category && apt.category !== category) return false;
+          if (rentalType && apt.rentalType !== rentalType) return false;
+          if (onlyNew && !apt.isNew) return false;
+
+          if (roomsVal !== null) {
+            if (roomsVal >= 4) {
+              if (Number(apt.rooms) < 4) return false;
+            } else if (Number(apt.rooms) !== roomsVal) {
+              return false;
+            }
+          }
+
+          if (minVal !== null && !Number.isNaN(minVal) && Number(apt.price) < minVal) {
+            return false;
+          }
+          if (maxVal !== null && !Number.isNaN(maxVal) && Number(apt.price) > maxVal) {
+            return false;
+          }
+
+          return true;
+        });
+
+        // Saralash
+        switch (state.sortBy) {
+          case "cheapest":
+            list.sort((a, b) => Number(a.price) - Number(b.price));
+            break;
+          case "expensive":
+            list.sort((a, b) => Number(b.price) - Number(a.price));
+            break;
+          case "popular":
+            list.sort((a, b) => Number(b.views || 0) - Number(a.views || 0));
+            break;
+          case "newest":
+          default:
+            list.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+            break;
+        }
+
+        return list;
+      }
+
+      // ========================================================================
+      // KARTOCHKA YARATISH VA RENDER QILISH
+      // ========================================================================
+      function createPropertyCardHTML(apt) {
+        const isFav = state.favorites.includes(Number(apt.id));
+        const mainImg = (apt.images && apt.images[0]) || PHOTO_BANK[0];
+        const fallbackImg = PHOTO_BANK[0];
+        const periodLabel = apt.rentalType === "Kunlik" ? "/ kun" : "/ oy";
+
+        return `
+          <article class="property-card" data-id="${apt.id}">
+            <div class="property-media">
+              <img
+                src="${mainImg}"
+                alt="${apt.title}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackImg}'"
+              />
+              <div class="property-badges-top">
+                <div class="badge-group">
+                  <span class="badge-pill badge-rental">${apt.rentalType} ijara</span>
+                  ${apt.isNew ? '<span class="badge-pill badge-new">Yangi</span>' : ""}
+                  <span class="badge-pill badge-type">${apt.category}</span>
+                </div>
+                <button
+                  type="button"
+                  class="fav-toggle-btn ${isFav ? "active" : ""}"
+                  data-fav-id="${apt.id}"
+                  aria-label="${isFav ? "Sevimlilardan olib tashlash" : "Sevimlilarga qo‘shish"}"
+                  title="${isFav ? "Sevimlilardan olib tashlash" : "Sevimlilarga qo‘shish"}"
+                >
+                  &#10084;
+                </button>
+              </div>
+            </div>
+
+            <div class="property-body">
+              <div class="property-price-row">
+                <div class="property-price">${formatSum(apt.price)} <span>${periodLabel}</span></div>
+                <div class="property-views">${apt.views || 0} ko‘rilgan</div>
+              </div>
+
+              <h3 class="property-title">${apt.title}</h3>
+
+              <div class="property-location">
+                <span>&#128205;</span>
+                <span><strong>${apt.city}</strong>, ${apt.district} — ${apt.address}</span>
+              </div>
+
+              <div class="property-specs">
+                <div class="spec-box">
+                  <strong>${apt.rooms} xona</strong>
+                  <span>Xonalar</span>
+                </div>
+                <div class="spec-box">
+                  <strong>${apt.area} m²</strong>
+                  <span>Maydoni</span>
+                </div>
+                <div class="spec-box">
+                  <strong>${apt.floor}-qavat</strong>
+                  <span>Qavati</span>
+                </div>
+              </div>
+
+              <div class="property-actions">
+                <button type="button" class="btn-primary detail-open-btn" data-detail-id="${apt.id}">
+                  Batafsil ko‘rish
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCatalog() {
+        const filtered = getFilteredAndSortedApartments();
+        const totalAll = getAllApartments().length;
+        dom.heroTotalCount.textContent = `${totalAll}+`;
+        dom.resultsCount.textContent = filtered.length;
+
+        if (filtered.length === 0) {
+          dom.propertiesGrid.innerHTML = "";
+          dom.emptySearchBox.classList.remove("hidden");
+        } else {
+          dom.emptySearchBox.classList.add("hidden");
+          dom.propertiesGrid.innerHTML = filtered.map(createPropertyCardHTML).join("");
+        }
+
+        syncTypePillsUI();
+        syncNewOnlyButtonUI();
+      }
+
+      function renderFavorites() {
+        const favCount = state.favorites.length;
+        dom.navFavCount.textContent = favCount;
+        dom.mobileFavCount.textContent = favCount;
+
+        const favApartments = getAllApartments().filter((apt) =>
+          state.favorites.includes(Number(apt.id))
+        );
+
+        if (favApartments.length === 0) {
+          dom.favoritesGrid.innerHTML = "";
+          dom.emptyFavoritesBox.classList.remove("hidden");
+        } else {
+          dom.emptyFavoritesBox.classList.add("hidden");
+          dom.favoritesGrid.innerHTML = favApartments.map(createPropertyCardHTML).join("");
+        }
+      }
+
+      function syncTypePillsUI() {
+        const pills = dom.typePillsContainer.querySelectorAll(".type-pill");
+        pills.forEach((pill) => {
+          const pillType = pill.getAttribute("data-type") || "";
+          pill.classList.toggle("active", pillType === state.filters.category);
+        });
+      }
+
+      function syncNewOnlyButtonUI() {
+        if (state.filters.onlyNew) {
+          dom.toggleNewOnlyBtn.classList.remove("btn-outline");
+          dom.toggleNewOnlyBtn.classList.add("btn-primary");
+        } else {
+          dom.toggleNewOnlyBtn.classList.remove("btn-primary");
+          dom.toggleNewOnlyBtn.classList.add("btn-outline");
+        }
+      }
+
+      function toggleFavorite(aptId) {
+        const numericId = Number(aptId);
+        const index = state.favorites.indexOf(numericId);
+        if (index > -1) {
+          state.favorites.splice(index, 1);
+          showToast("Kvartira sevimlilardan olib tashlandi.");
+        } else {
+          state.favorites.push(numericId);
+          showToast("Kvartira sevimlilarga qo‘shildi!");
+        }
+        saveFavorites();
+        renderCatalog();
+        renderFavorites();
+      }
+
+      // ========================================================================
+      // KVARTIRA BATAFSIL MODALI & GALEREYA
+      // ========================================================================
+      function openDetailModal(aptId) {
+        const all = getAllApartments();
+        const apt = all.find((item) => Number(item.id) === Number(aptId));
+        if (!apt) return;
+
+        // Ko‘rilganlar sonini oshirish
+        apt.views = Number(apt.views || 0) + 1;
+        const userIdx = state.userListings.findIndex((item) => Number(item.id) === Number(aptId));
+        if (userIdx > -1) {
+          state.userListings[userIdx].views = apt.views;
+          saveUserListings();
+        }
+        renderCatalog();
+
+        const gallery = apt.images && apt.images.length ? apt.images : [PHOTO_BANK[0], PHOTO_BANK[1]];
+        const periodText = apt.rentalType === "Kunlik" ? "kuniga" : "oyiga";
+        const cleanPhone = String(apt.ownerPhone || "+998712004567").replace(/[^\d+]/g, "");
+        const tgUser = String(apt.telegram || "biloldinov_house").replace(/^@/, "");
+
+        dom.detailModalCategory.textContent = `${apt.category} • ${apt.rentalType} ijara`;
+        dom.detailModalTitle.textContent = apt.title;
+        dom.detailModalAddress.textContent = `${apt.city}, ${apt.district} — ${apt.address}`;
+
+        const amenityBadge = (label, available) => `
+          <div class="amenity-chip ${available ? "available" : "unavailable"}">
+            <span>${label}</span>
+            <span>${available ? "Mavjud" : "Yo‘q"}</span>
+          </div>
+        `;
+
+        dom.detailModalBody.innerHTML = `
+          <div class="gallery-main">
+            <img id="modalMainGalleryImg" src="${gallery[0]}" alt="${apt.title}" />
+          </div>
+
+          <div class="gallery-thumbs" id="modalGalleryThumbs">
+            ${gallery
+              .map(
+                (src, idx) => `
+              <button type="button" class="gallery-thumb ${idx === 0 ? "active" : ""}" data-src="${src}" aria-label="Rasm ${idx + 1}">
+                <img src="${src}" alt="${apt.title} — ${idx + 1}-rasm" />
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="detail-meta-grid">
+            <div class="detail-meta-box">
+              <span>Narxi (${periodText})</span>
+              <strong style="color:var(--blue-600);">${formatSum(apt.price)}</strong>
+            </div>
+            <div class="detail-meta-box">
+              <span>Xonalar soni</span>
+              <strong>${apt.rooms} xonali</strong>
+            </div>
+            <div class="detail-meta-box">
+              <span>Umumiy maydoni</span>
+              <strong>${apt.area} m²</strong>
+            </div>
+            <div class="detail-meta-box">
+              <span>Qavati</span>
+              <strong>${apt.floor}-qavat</strong>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.05rem; font-weight:700; color:var(--navy-900); margin-bottom:0.4rem;">Kvartira haqida ma'lumot</h3>
+          <p style="color:var(--text-secondary); font-size:0.94rem; line-height:1.65;">${apt.description}</p>
+
+          <div class="amenities-grid">
+            ${amenityBadge("Mebel", Boolean(apt.furniture))}
+            ${amenityBadge("Wi-Fi", Boolean(apt.wifi))}
+            ${amenityBadge("Konditsioner", Boolean(apt.ac))}
+            ${amenityBadge("Kir yuvish mashinasi", Boolean(apt.washer))}
+            ${amenityBadge("Avtoturargoh", Boolean(apt.parking))}
+          </div>
+
+          <div class="owner-contact-box">
+            <div>
+              <div style="font-size:0.78rem; text-transform:uppercase; color:var(--blue-600); font-weight:700;">Uy egasi bilan bog‘lanish</div>
+              <div style="font-size:1.05rem; font-weight:800; color:var(--navy-900); margin-top:0.15rem;">${apt.ownerName || "Mulk egasi"}</div>
+              <div style="font-size:0.92rem; color:var(--text-secondary); font-weight:600;">${apt.ownerPhone}</div>
+            </div>
+
+            <div class="owner-actions">
+              <a href="tel:${cleanPhone}" class="btn-primary">Qo‘ng‘iroq qilish</a>
+              <a href="https://t.me/${tgUser}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Telegram orqali bog‘lanish</a>
+            </div>
+          </div>
+        `;
+
+        // Galereya rasmlarini almashtirish hodisasi
+        const thumbs = dom.detailModalBody.querySelectorAll(".gallery-thumb");
+        const mainImgEl = dom.detailModalBody.querySelector("#modalMainGalleryImg");
+        thumbs.forEach((thumb) => {
+          thumb.addEventListener("click", () => {
+            thumbs.forEach((t) => t.classList.remove("active"));
+            thumb.classList.add("active");
+            if (mainImgEl) {
+              mainImgEl.src = thumb.getAttribute("data-src");
+            }
+          });
+        });
+
+        dom.detailModalBackdrop.classList.add("open");
+      }
+
+      function closeDetailModal() {
+        dom.detailModalBackdrop.classList.remove("open");
+      }
+
+      // ========================================================================
+      // E'LON JOYLASHTIRISH MODALI & FORMASI
+      // ========================================================================
+      function openPostModal() {
+        dom.postModalBackdrop.classList.add("open");
+      }
+
+      function closePostModal() {
+        dom.postModalBackdrop.classList.remove("open");
+      }
+
+      function resetAllFilters() {
+        state.filters = {
+          city: "",
+          district: "",
+          category: "",
+          minPrice: "",
+          maxPrice: "",
+          rooms: "",
+          rentalType: "",
+          onlyNew: false
+        };
+        state.sortBy = "newest";
+
+        dom.heroCity.value = "";
+        populateDistricts(dom.heroDistrict, "");
+        dom.heroType.value = "";
+        dom.heroPriceRange.value = "";
+        dom.heroRooms.value = "";
+
+        dom.filterCity.value = "";
+        populateDistricts(dom.filterDistrict, "");
+        dom.filterMinPrice.value = "";
+        dom.filterMaxPrice.value = "";
+        dom.filterRooms.value = "";
+        dom.filterRentalType.value = "";
+        dom.sortSelect.value = "newest";
+
+        renderCatalog();
+      }
+
+      // ========================================================================
+      // HODISA TINGLOVCHILARINI (EVENT LISTENERS) ULASH
+      // ========================================================================
+      function bindEvents() {
+        // Shahar o‘zgarganda tumanlarni yangilash (Hero, Filtr, E'lon formasi)
+        dom.heroCity.addEventListener("change", () => {
+          populateDistricts(dom.heroDistrict, dom.heroCity.value);
+          state.filters.city = dom.heroCity.value;
+          state.filters.district = "";
+          dom.filterCity.value = dom.heroCity.value;
+          populateDistricts(dom.filterDistrict, dom.heroCity.value);
+          renderCatalog();
+        });
+
+        dom.heroDistrict.addEventListener("change", () => {
+          state.filters.district = dom.heroDistrict.value;
+          dom.filterDistrict.value = dom.heroDistrict.value;
+          renderCatalog();
+        });
+
+        // Hero qidiruv formasi
+        dom.heroSearchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          state.filters.city = dom.heroCity.value;
+          state.filters.district = dom.heroDistrict.value;
+          state.filters.category = dom.heroType.value;
+          state.filters.rooms = dom.heroRooms.value;
+
+          const rangeVal = dom.heroPriceRange.value;
+          if (rangeVal && rangeVal.includes("-")) {
+            const [minP, maxP] = rangeVal.split("-");
+            state.filters.minPrice = minP;
+            state.filters.maxPrice = maxP;
+            dom.filterMinPrice.value = minP;
+            dom.filterMaxPrice.value = maxP;
+          } else {
+            state.filters.minPrice = "";
+            state.filters.maxPrice = "";
+            dom.filterMinPrice.value = "";
+            dom.filterMaxPrice.value = "";
+          }
+
+          dom.filterCity.value = state.filters.city;
+          populateDistricts(dom.filterDistrict, state.filters.city, state.filters.district);
+          dom.filterRooms.value = state.filters.rooms;
+
+          renderCatalog();
+          document.getElementById("kvartiralar").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Katalog filtrlari (real vaqtda)
+        dom.filterCity.addEventListener("change", () => {
+          state.filters.city = dom.filterCity.value;
+          state.filters.district = "";
+          dom.heroCity.value = dom.filterCity.value;
+          populateDistricts(dom.heroDistrict, dom.filterCity.value);
+          populateDistricts(dom.filterDistrict, dom.filterCity.value);
+          renderCatalog();
+        });
+
+        dom.filterDistrict.addEventListener("change", () => {
+          state.filters.district = dom.filterDistrict.value;
+          renderCatalog();
+        });
+
+        dom.filterMinPrice.addEventListener("input", () => {
+          state.filters.minPrice = dom.filterMinPrice.value;
+          renderCatalog();
+        });
+
+        dom.filterMaxPrice.addEventListener("input", () => {
+          state.filters.maxPrice = dom.filterMaxPrice.value;
+          renderCatalog();
+        });
+
+        dom.filterRooms.addEventListener("change", () => {
+          state.filters.rooms = dom.filterRooms.value;
+          renderCatalog();
+        });
+
+        dom.filterRentalType.addEventListener("change", () => {
+          state.filters.rentalType = dom.filterRentalType.value;
+          renderCatalog();
+        });
+
+        dom.sortSelect.addEventListener("change", () => {
+          state.sortBy = dom.sortSelect.value;
+          renderCatalog();
+        });
+
+        // Kvartira turlari chip-tugmalari
+        dom.typePillsContainer.addEventListener("click", (e) => {
+          const pill = e.target.closest(".type-pill");
+          if (!pill) return;
+          state.filters.category = pill.getAttribute("data-type") || "";
+          dom.heroType.value = state.filters.category;
+          renderCatalog();
+        });
+
+        // Yangi e'lonlar tugmasi
+        dom.toggleNewOnlyBtn.addEventListener("click", () => {
+          state.filters.onlyNew = !state.filters.onlyNew;
+          renderCatalog();
+          showToast(state.filters.onlyNew ? "Faqat yangi e'lonlar ko‘rsatilmoqda" : "Barcha e'lonlar ko‘rsatilmoqda");
+        });
+
+        // Navbar "Yangi e'lonlar" havolasi
+        document.querySelectorAll('a[href="#yangi-elonlar"]').forEach((link) => {
+          link.addEventListener("click", () => {
+            state.filters.onlyNew = true;
+            state.sortBy = "newest";
+            dom.sortSelect.value = "newest";
+            renderCatalog();
+          });
+        });
+
+        // Filtrlarni tozalash tugmalari
+        dom.resetFiltersBtn.addEventListener("click", () => {
+          resetAllFilters();
+          showToast("Barcha filtrlar tozalandi.");
+        });
+
+        dom.emptyResetBtn.addEventListener("click", () => {
+          resetAllFilters();
+        });
+
+        // Sevimlilar tugmalari va Batafsil ko‘rish (delegatsiya)
+        const handleGridClicks = (e) => {
+          const favBtn = e.target.closest("[data-fav-id]");
+          if (favBtn) {
+            e.stopPropagation();
+            toggleFavorite(favBtn.getAttribute("data-fav-id"));
+            return;
+          }
+
+          const detailBtn = e.target.closest("[data-detail-id]");
+          if (detailBtn) {
+            openDetailModal(detailBtn.getAttribute("data-detail-id"));
+          }
+        };
+
+        dom.propertiesGrid.addEventListener("click", handleGridClicks);
+        dom.favoritesGrid.addEventListener("click", handleGridClicks);
+
+        // Navbar Sevimlilar tugmasi
+        dom.navFavoritesBtn.addEventListener("click", () => {
+          document.getElementById("sevimlilar-bolimi").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Sevimlilarni tozalash
+        dom.clearFavoritesBtn.addEventListener("click", () => {
+          if (state.favorites.length === 0) return;
+          state.favorites = [];
+          saveFavorites();
+          renderCatalog();
+          renderFavorites();
+          showToast("Sevimlilar ro‘yxati tozalandi.");
+        });
+
+        // Footer shahar havolalari
+        document.querySelectorAll(".footer-city-link").forEach((link) => {
+          link.addEventListener("click", () => {
+            const cityName = link.getAttribute("data-city") || "";
+            state.filters.city = cityName;
+            state.filters.district = "";
+            dom.filterCity.value = cityName;
+            dom.heroCity.value = cityName;
+            populateDistricts(dom.filterDistrict, cityName);
+            populateDistricts(dom.heroDistrict, cityName);
+            renderCatalog();
+          });
+        });
+
+        // Mobil menyu ochish / yopish
+        const openDrawer = () => {
+          dom.mobileDrawer.classList.add("open");
+          dom.mobileBackdrop.classList.add("open");
+          dom.hamburgerBtn.setAttribute("aria-expanded", "true");
+        };
+
+        const closeDrawer = () => {
+          dom.mobileDrawer.classList.remove("open");
+          dom.mobileBackdrop.classList.remove("open");
+          dom.hamburgerBtn.setAttribute("aria-expanded", "false");
+        };
+
+        dom.hamburgerBtn.addEventListener("click", openDrawer);
+        dom.closeDrawerBtn.addEventListener("click", closeDrawer);
+        dom.mobileBackdrop.addEventListener("click", closeDrawer);
+
+        document.querySelectorAll(".mobile-nav-trigger").forEach((el) => {
+          el.addEventListener("click", closeDrawer);
+        });
+
+        // Batafsil modalni yopish
+        dom.closeDetailModalBtn.addEventListener("click", closeDetailModal);
+        dom.detailModalBackdrop.addEventListener("click", (e) => {
+          if (e.target === dom.detailModalBackdrop) closeDetailModal();
+        });
+
+        // E'lon joylashtirish modalini ochish / yopish
+        dom.openPostModalBtn.addEventListener("click", openPostModal);
+        dom.mobilePostBtn.addEventListener("click", () => {
+          closeDrawer();
+          openPostModal();
+        });
+        dom.closePostModalBtn.addEventListener("click", closePostModal);
+        dom.cancelPostBtn.addEventListener("click", closePostModal);
+        dom.postModalBackdrop.addEventListener("click", (e) => {
+          if (e.target === dom.postModalBackdrop) closePostModal();
+        });
+
+        // E'lon formasida shahar tanlanganda tumanlarni yangilash
+        dom.postCity.addEventListener("change", () => {
+          populateDistricts(dom.postDistrict, dom.postCity.value);
+        });
+
+        // Rasm yuklash (FileReader)
+        dom.postImageFile.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) {
+            state.uploadedImageDataUrl = "";
+            dom.postImagePreview.classList.remove("has-img");
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            state.uploadedImageDataUrl = ev.target.result;
+            dom.postPreviewImg.src = state.uploadedImageDataUrl;
+            dom.postImagePreview.classList.add("has-img");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Yangi e'lon yuborish
+        dom.postListingForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const ownerName = document.getElementById("postOwnerName").value.trim();
+          const ownerPhone = document.getElementById("postOwnerPhone").value.trim();
+          const title = document.getElementById("postTitle").value.trim();
+          const city = dom.postCity.value;
+          const district = dom.postDistrict.value;
+          const address = document.getElementById("postAddress").value.trim();
+          const rooms = Number(document.getElementById("postRooms").value);
+          const area = Number(document.getElementById("postArea").value);
+          const floor = Number(document.getElementById("postFloor").value);
+          const price = Number(document.getElementById("postPrice").value);
+          const rentalType = document.getElementById("postRentalType").value;
+          const category = document.getElementById("postCategory").value;
+          const description = document.getElementById("postDescription").value.trim();
+
+          if (!ownerName || !ownerPhone || !title || !city || !district || !address || !description) {
+            showToast("Iltimos, barcha majburiy maydonlarni to‘ldiring.");
+            return;
+          }
+
+          const chosenImg =
+            state.uploadedImageDataUrl ||
+            PHOTO_BANK[Math.floor(Math.random() * PHOTO_BANK.length)];
+
+          const newApt = {
+            id: Date.now(),
+            title,
+            city,
+            district,
+            address,
+            rooms,
+            area,
+            floor,
+            price,
+            rentalType,
+            category,
+            isNew: true,
+            views: 1,
+            createdAt: Date.now(),
+            furniture: document.getElementById("postFurniture").checked,
+            wifi: document.getElementById("postWifi").checked,
+            ac: document.getElementById("postAc").checked,
+            washer: document.getElementById("postWasher").checked,
+            parking: document.getElementById("postParking").checked,
+            ownerName,
+            ownerPhone,
+            telegram: "biloldinov_house",
+            description,
+            images: [chosenImg, PHOTO_BANK[1], PHOTO_BANK[2]]
+          };
+
+          state.userListings.unshift(newApt);
+          saveUserListings();
+
+          dom.postListingForm.reset();
+          populateDistricts(dom.postDistrict, "");
+          state.uploadedImageDataUrl = "";
+          dom.postImagePreview.classList.remove("has-img");
+          closePostModal();
+
+          resetAllFilters();
+          renderCatalog();
+          renderFavorites();
+          showToast("E'loningiz muvaffaqiyatli joylashtirildi!");
+          document.getElementById("kvartiralar").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Aloqa formasi yuborish
+        dom.contactForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("contactName").value.trim();
+          if (!name) return;
+          dom.contactForm.reset();
+          showToast(`Rahmat, ${name}! Xabaringiz qabul qilindi, tez orada bog‘lanamiz.`);
+        });
+
+        // ESC tugmasi bilan modallarni yopish
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeDetailModal();
+            closePostModal();
+            closeDrawer();
+          }
+        });
+      }
+
+      // Ilovani ishga tushirish
+      function init() {
+        populateDistricts(dom.heroDistrict, "");
+        populateDistricts(dom.filterDistrict, "");
+        populateDistricts(dom.postDistrict, "");
+        bindEvents();
+        renderCatalog();
+        renderFavorites();
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
